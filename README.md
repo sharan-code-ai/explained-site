@@ -8,6 +8,7 @@ Plain-language illustrated explainer pages, grouped by topic, with one search ac
 - `assets/` is the shared header, footer, styles and search script that the build injects into every page.
 - `tools/build.py` builds the whole site (home page, topic pages, search page, `search-index.json`) into `public/`.
 - `tools/deploy.sh` runs on the VM: pull, build, publish to nginx.
+- `tools/autodeploy.sh` runs on the VM from a systemd timer every 5 minutes. It fetches `main` and calls `deploy.sh` when there is a new commit, so a push goes live by itself. Set it up once with `bash tools/install_autodeploy.sh`.
 
 ## Build locally
 
