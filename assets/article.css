@@ -13,6 +13,7 @@
      layout   .hero  .sec  .grid (+ .wide / .full children)  .head > .kick + h2  .prose  .note  .warn  .fine  .band
      parts    .points  .legend  .ribbon  .pattern  .claim.k-ok|part|cant|opin|no  .chip.c-*  .fig  .two > .card
               .tl  .steps  .bar  .waffle  .key  .sv  .tbl  .filters  .gloss  .srcs
+     media    figure.map (> .map-box > svg + .cty + .pin.r|l|t|b, made by tools/make_map.py)  .mapframe  figure.photo  .photos
 */
 
 @font-face{font-family:"Newsreader";src:url(fonts/newsreader-display.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
@@ -286,6 +287,33 @@ body{margin:0;background:var(--ss-bg,#f5f7fb)}
 .ar .fbtn:hover{border-color:var(--ink)}
 .ar .fbtn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .ar .count{font:.88rem/1.4 var(--ar-ui);color:var(--muted);margin:.5rem 0 1rem}
+
+/* ---------- maps and photos ---------- */
+/* Map: the land is an SVG; pins and names are HTML placed by percentage so they stay readable on a phone. */
+.ar .map-box{position:relative;line-height:0;max-width:640px;margin-inline:auto}
+.ar .map-box svg{display:block;width:100%;height:auto;border-radius:12px;background:var(--soft)}
+.ar .map .land{fill:var(--surface);stroke:var(--line);stroke-width:.8;stroke-linejoin:round}
+.ar .map .land.focus{fill:color-mix(in srgb,var(--accent) 17%,var(--surface));stroke:var(--accent);stroke-width:1.2}
+@supports not (color:color-mix(in srgb,red 10%,white)){.ar .map .land.focus{fill:var(--accent);fill-opacity:.2}}
+.ar .map .route{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-dasharray:7 5;stroke-linecap:round;stroke-linejoin:round}
+.ar .map .cty,.ar .map .pin b{text-shadow:0 0 2px var(--surface),0 0 3px var(--surface),0 0 6px var(--surface)}
+.ar .map .cty{position:absolute;transform:translate(-50%,-50%);font:700 .64rem/1 var(--ar-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;pointer-events:none}
+.ar .map .pin{position:absolute;width:0;height:0;pointer-events:none}
+.ar .map .pin::before{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.ar .map .pin b{position:absolute;font:650 .84rem/1.2 var(--ar-ui);color:var(--ink);white-space:nowrap}
+.ar .map .pin.r b{left:11px;top:-.62em}
+.ar .map .pin.l b{right:11px;top:-.62em}
+.ar .map .pin.t b{left:0;bottom:11px;transform:translateX(-50%)}
+.ar .map .pin.b b{left:0;top:11px;transform:translateX(-50%)}
+/* Street-level map: an OpenStreetMap embed inside figure.fig.map */
+.ar .mapframe{display:block;width:100%;aspect-ratio:4/3;border:0;border-radius:12px;background:var(--soft)}
+/* Photo: a free-licence picture, edge to edge in its card, with a credit line. Use .photos for two or three side by side. */
+.ar .photo{padding:0;overflow:hidden}
+.ar .photo>.fig-t{padding:clamp(18px,3vw,28px) clamp(18px,3vw,28px) 0;margin-bottom:1rem}
+.ar .photo img{display:block;width:100%;height:auto;background:var(--soft)}
+.ar .photo figcaption{margin:0;padding:.9rem clamp(18px,3vw,28px) clamp(16px,2.5vw,22px)}
+.ar .photos{display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));background:var(--line)}
+.ar .photos img{aspect-ratio:4/3;height:100%;object-fit:cover}
 
 /* ---------- words, sources ---------- */
 .ar .gloss{display:grid;gap:1.5rem 3rem;margin:0}
