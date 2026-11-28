@@ -5,14 +5,20 @@
 
 Pages live in  src/<topic>/<name>.html  (the topic is the folder name).
 An optional  src/<topic>/<name>.json  can hold:
-  {"summary": "...", "tags": ["..."], "added": "2026-11-28", "title": "...", "examples": ["a query to suggest"]}
+  {"summary": "...", "tags": ["..."], "date": "2026-10-22", "added": "2026-11-28", "title": "...", "examples": ["a query to suggest"]}
+
+"date" is the article's own date: for a page made from a video, the day the video was published. It is shown on the
+page, on cards and in search results, and newer pages rank a little higher in search. "added" is the day the page
+joined the site. If "date" is missing, "added" is used.
+A page shows its date where it has  <time data-ss-date></time>  (the build fills it in); a page without one gets the
+date in the breadcrumb bar instead.
 
 The build
   * injects the shared header, footer, styles and script into every page (the page's own markup is not re-written),
   * generates the home page, one page per topic that has pages, and the search page,
   * writes search-index.json: every page cut into sections, ready for keyword search now and embeddings later.
 """
-import argparse, datetime, html, json, math, pathlib, re, shutil, sys, urllib.parse
+import argparse, datetime, hashlib, html, json, math, pathlib, re, shutil, sys, urllib.parse
 from bs4 import BeautifulSoup
 
 SITE_NAME = "Explained"
@@ -59,6 +65,27 @@ e = html.escape
 
 def clean(s):
     return re.sub(r"\s+", " ", s).strip()
+
+
+def iso_date(value, where):
+    try:
+        return datetime.date.fromisoformat(str(value)).isoformat()
+    except ValueError:
+        raise ValueError(f"{where}: date must look like 2026-10-22, got {value!r}")
+
+
+def long_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} {d.strftime('%B')} {d.year}"
+
+
+def short_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} {d.strftime('%b')} {d.year}"
+
+
+def time_tag(iso, text, extra=""):
+    return f'<time{extra} datetime="{iso}">{e(text)}</time>'
 
 
 # ---------------------------------------------------------------- reading pages
@@ -122,8 +149,10 @@ def read_page(path, cat):
                            "pt": title, "c": cat, "cn": TOPIC[cat]["name"], "h": heading, "t": part, "tg": tags})
             n += 1
 
+    added = iso_date(side.get("added") or datetime.date.today().isoformat(), f"{pid} added")
+    date = iso_date(side.get("date") or added, f"{pid} date")
     page = {"id": pid, "slug": path.stem, "title": title, "url": url, "cat": cat, "summary": summary, "tags": tags,
-            "added": side.get("added") or datetime.date.today().isoformat(), "minutes": minutes,
+            "added": added, "date": date, "minutes": minutes,
             "examples": side.get("examples") or [], "raw": raw, "has_desc": md is not None}
     return page, chunks
 
@@ -150,13 +179,15 @@ def menu_html(counts):
             f'<div class="ss-menu-panel">{"".join(cols)}</div></details>')
 
 
-def header_html(counts, fid, crumb=None, note=None):
+def header_html(counts, fid, crumb=None, note=None, date=None):
     bar = (f'<div class="ss-bar"><a class="ss-logo" href="/"><i aria-hidden="true"></i>{e(SITE_NAME)}</a>'
            f'{search_form(fid)}{menu_html(counts)}'
            f'<button class="ss-theme" type="button" aria-label="Switch between light and dark">{THEME_ICON}</button></div>')
     cr = ""
     if crumb:
         cr = f'<nav class="ss-crumb" aria-label="Breadcrumb">{crumb}'
+        if date:
+            cr += f'<span class="ss-date">{time_tag(date, long_date(date))}</span>'
         if note:
             cr += f'<span class="ss-note">{e(note)}</span>'
         cr += "</nav>"
@@ -170,18 +201,30 @@ def footer_html(counts):
             f'<div class="ss-foot-links"><a href="/">Home</a>{links}</div></div></div>')
 
 
+DATE_TAG = re.compile(r"<time\b(?=[^>]*\bdata-ss-date\b)[^>]*>.*?</time>", re.S | re.I)
+ASSET_V = {}
+
+
+def asset(name):
+    return f"/assets/{name}?v={ASSET_V.get(name, '0')}"
+
+
+def has_date_slot(raw):
+    return DATE_TAG.search(raw) is not None
+
+
 def inject(raw, header, footer, page):
-    out = raw
+    out = DATE_TAG.sub(lambda m: time_tag(page["date"], long_date(page["date"]), " data-ss-date"), raw)
     if not re.search(r"</head>", out, re.I) or not re.search(r"<body[^>]*>", out, re.I) or not re.search(r"</body>", out, re.I):
         raise ValueError(f"{page['id']}: needs <head>, <body> and </body> tags")
-    extra = '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n<link rel="stylesheet" href="/assets/site.css">\n' + THEME_SCRIPT + "\n"
+    extra = f'<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n<link rel="stylesheet" href="{asset("site.css")}">\n' + THEME_SCRIPT + "\n"
     if not page["has_desc"] and page["summary"]:
         extra = f'<meta name="description" content="{e(page["summary"], quote=True)}">\n' + extra
     out = re.sub(r"</head>", lambda m: extra + "</head>", out, count=1, flags=re.I)
     out = re.sub(r"(<title[^>]*>)(.*?)(</title>)", lambda m: f"{m.group(1)}{m.group(2)} · {SITE_NAME}{m.group(3)}",
                  out, count=1, flags=re.S | re.I)
     out = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + header, out, count=1, flags=re.I)
-    out = re.sub(r"</body>", lambda m: footer + '\n<script src="/assets/site.js" defer></script>\n</body>', out, count=1, flags=re.I)
+    out = re.sub(r"</body>", lambda m: footer + f'\n<script src="{asset("site.js")}" defer></script>\n</body>', out, count=1, flags=re.I)
     return out
 
 
@@ -189,15 +232,16 @@ def shell_doc(title, desc, body_class, header, main, footer):
     return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f'<title>{e(title)}</title>\n<meta name="description" content="{e(desc, quote=True)}">\n'
-            f'<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n<link rel="stylesheet" href="/assets/site.css">\n{THEME_SCRIPT}\n</head>\n'
+            f'<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n<link rel="stylesheet" href="{asset("site.css")}">\n{THEME_SCRIPT}\n</head>\n'
             f'<body class="ss-body {body_class}">\n{header}\n<main class="ss-main">\n{main}\n</main>\n{footer}\n'
-            f'<script src="/assets/site.js" defer></script>\n</body>\n</html>\n')
+            f'<script src="{asset("site.js")}" defer></script>\n</body>\n</html>\n')
 
 
 def card(p):
     t = TOPIC[p["cat"]]
     return (f'<a class="ss-card g-{t["group"]}" href="{e(p["url"])}"><span><span class="ss-tag g-{t["group"]}">{e(t["name"])}</span></span>'
-            f'<h3>{e(p["title"])}</h3><p>{e(p["summary"])}</p><span class="ss-meta">{p["minutes"]} min read</span></a>')
+            f'<h3>{e(p["title"])}</h3><p>{e(p["summary"])}</p>'
+            f'<span class="ss-meta">{time_tag(p["date"], short_date(p["date"]))} · {p["minutes"]} min read</span></a>')
 
 
 # ---------------------------------------------------------------- main
@@ -220,7 +264,7 @@ def main():
             page, ch = read_page(f, d.name)
             pages.append(page)
             chunks.extend(ch)
-    pages.sort(key=lambda p: (p["added"], p["title"]), reverse=True)
+    pages.sort(key=lambda p: (p["date"], p["added"], p["title"]), reverse=True)
     counts = {t[0]: sum(1 for p in pages if p["cat"] == t[0]) for t in TOPICS}
     shown = [t for t in TOPICS if counts[t[0]] >= MIN_PAGES]
 
@@ -228,6 +272,9 @@ def main():
         shutil.rmtree(out)
     out.mkdir(parents=True)
     shutil.copytree(assets, out / "assets")
+    for f in assets.iterdir():
+        if f.is_file():
+            ASSET_V[f.name] = hashlib.sha256(f.read_bytes()).hexdigest()[:10]
     foot = footer_html(counts)
 
     # pages
@@ -237,7 +284,8 @@ def main():
                  f'<span aria-hidden="true">/</span><b>{e(p["title"])}</b>')
         dest = out / p["cat"] / f'{p["slug"]}.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(inject(p["raw"], header_html(counts, "ss-q-head", crumb, NOTES.get(p["cat"])), foot, p), encoding="utf-8")
+        date = None if has_date_slot(p["raw"]) else p["date"]
+        dest.write_text(inject(p["raw"], header_html(counts, "ss-q-head", crumb, NOTES.get(p["cat"]), date), foot, p), encoding="utf-8")
 
     # topic pages
     for t in shown:
@@ -284,7 +332,11 @@ def main():
     (out / "search").mkdir(exist_ok=True)
     sp_main = (f'<h1 class="ss-page-h1">Search</h1><p class="ss-page-sub">One search across every topic. It matches meaning as well as exact words.</p>'
                f'<div style="margin-top:18px;max-width:760px">{search_form("ss-q-main")}</div>'
-               f'<div id="ss-filter" class="ss-chips" style="margin-top:14px"></div><p id="ss-count" class="ss-count" aria-live="polite"></p>'
+               f'<div id="ss-filter" class="ss-chips" style="margin-top:14px"></div>'
+               f'<div class="ss-bar2"><p id="ss-count" class="ss-count" aria-live="polite"></p>'
+               f'<div id="ss-sort" class="ss-sort" role="group" aria-label="Sort results" hidden>Sort:'
+               f'<button type="button" data-sort="best" aria-pressed="true">Best match</button>'
+               f'<button type="button" data-sort="new" aria-pressed="false">Newest</button></div></div>'
                f'<div id="ss-results" class="ss-results" role="list"></div>')
     (out / "search" / "index.html").write_text(
         shell_doc(f"Search · {SITE_NAME}", "Search every topic", "ss-searchpage", header_html(counts, "ss-q-head"), sp_main, foot),
@@ -293,7 +345,7 @@ def main():
     # search index
     index = {"site": SITE_NAME, "built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
              "categories": [{"slug": t[0], "name": t[1], "group": t[2]} for t in TOPICS],
-             "pages": [{k: p[k] for k in ("id", "title", "url", "cat", "summary", "tags", "added", "minutes")} for p in pages],
+             "pages": [{k: p[k] for k in ("id", "title", "url", "cat", "summary", "tags", "date", "added", "minutes")} for p in pages],
              "chunks": chunks}
     (out / "search-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")

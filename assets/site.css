@@ -60,6 +60,8 @@
 .ss-crumb{max-width:1180px;margin:0 auto;padding:0 16px 8px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13.5px;color:var(--ss-muted)}
 .ss-crumb a{text-decoration:underline !important;text-underline-offset:3px}
 .ss-crumb b{font-weight:600;color:var(--ss-ink)}
+.ss-date{margin-left:auto;font-size:13px;color:var(--ss-muted)}
+.ss-date + .ss-note{margin-left:0}
 .ss-note{margin-left:auto;border:1px solid var(--ss-line);border-radius:999px;padding:1px 10px;font-size:12.5px;background:var(--ss-bg)}
 @media (min-width:820px){
   .ss-bar{grid-template-columns:auto minmax(260px,560px) 1fr auto auto;grid-template-areas:"logo search . menu theme";gap:0 14px}
@@ -74,6 +76,7 @@
 .ss-hit:hover,.ss-hit[aria-selected="true"]{background:var(--ss-soft)}
 .ss-hit-top{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-bottom:2px}
 .ss-hit-page{font-weight:700;font-size:15px}
+.ss-hit-date{font-size:12.5px;color:var(--ss-muted);white-space:nowrap}
 .ss-hit-h{display:block;font-size:13.5px;color:var(--ss-muted)}
 .ss-hit-s{display:block;font-size:14.5px;margin-top:3px;color:var(--ss-ink);overflow-wrap:anywhere}
 .ss-hit mark,.ss-hit-s mark{background:var(--ss-hit);color:inherit;border-radius:3px;padding:0 1px}
@@ -122,7 +125,12 @@ body.ss-body{margin:0;background:var(--ss-bg);color:var(--ss-ink);font-family:va
 .ss-more{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:0 12px 12px;font-size:13px;color:var(--ss-muted)}
 .ss-more a{background:var(--ss-soft);border-radius:999px;padding:3px 10px;color:var(--ss-ink)}
 .ss-more a:hover{background:var(--ss-accent);color:var(--ss-accent-ink)}
-.ss-count{margin-top:18px;color:var(--ss-muted);font-size:15px}
+.ss-count{color:var(--ss-muted);font-size:15px}
+.ss-bar2{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.ss-sort{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--ss-muted)}
+.ss-sort button{border:1.5px solid var(--ss-line);background:var(--ss-surface);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ss-ink)}
+.ss-sort button:hover{border-color:var(--ss-accent)}
+.ss-sort button[aria-pressed="true"]{background:var(--ss-ink);color:var(--ss-bg);border-color:var(--ss-ink)}
 .ss-empty{margin-top:24px;background:var(--ss-surface);border:1px dashed var(--ss-line);border-radius:14px;padding:20px;color:var(--ss-muted)}
 
 /* ---------- footer ---------- */

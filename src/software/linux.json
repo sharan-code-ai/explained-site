@@ -1,4 +1,4 @@
 {"summary": "Ubuntu, GRUB, systemd, Wayland, GNOME, Docker: every odd Linux name lives on one floor of a tower. Climb it once and the vocabulary stops being scary.",
  "tags": ["linux", "ubuntu", "kernel", "systemd", "docker", "operating system"],
- "added": "2026-11-28",
+ "date": "2026-11-28", "added": "2026-11-28",
  "examples": ["What is systemd in Linux?"]}

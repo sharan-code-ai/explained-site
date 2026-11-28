@@ -130,6 +130,8 @@ main{min-width:0; max-width:720px; display:flex; flex-direction:column; gap:104p
 .hero h1 span{display:block; border-top:5px solid var(--ink); padding:.1em 0 .12em}
 .hero h1 span:last-child{border-bottom:5px solid var(--ink)}
 .lead{font-size:20px; line-height:1.5; max-width:46ch}
+.dateline{margin:-8px 0 0; font-size:15px; color:var(--ink-2)}
+.dateline time{color:var(--ink); font-weight:600}
 .pick{display:flex; flex-direction:column; gap:12px; padding-top:6px}
 .pick-h{font:700 17px var(--font-display)}
 .chips{display:flex; flex-wrap:wrap; gap:8px}
@@ -583,6 +585,7 @@ main{min-width:0; max-width:720px; display:flex; flex-direction:column; gap:104p
   <h1><span>Linux,</span><span>floor</span><span>by floor</span></h1>
   <p class="lead">Ubuntu, GRUB, systemd, Wayland, GNOME, Docker. Linux is hard to learn mostly because of its vocabulary. There are dozens of odd names, and tutorials tend to explain them one at a time with nothing to hang them on.</p>
   <p class="lead">So picture a tower. Each floor does one job, and every odd name lives on exactly one floor. Climb it once and the names stop being scary.</p>
+  <p class="dateline">Published <time data-ss-date datetime="2026-11-28">28 November 2026</time></p>
   <div class="pick">
     <h2 class="pick-h">Pick a word and see where it lives</h2>
     <div class="chips" id="chips" role="group" aria-label="Linux words"><button type="button" class="chip" data-term="Ubuntu" data-group="builder" aria-pressed="false">Ubuntu</button><button type="button" class="chip" data-term="GRUB" data-group="ground" aria-pressed="true">GRUB</button><button type="button" class="chip" data-term="systemd" data-group="system" aria-pressed="false">systemd</button><button type="button" class="chip" data-term="Wayland" data-group="desk" aria-pressed="false">Wayland</button><button type="button" class="chip" data-term="GNOME" data-group="desk" aria-pressed="false">GNOME</button><button type="button" class="chip" data-term="Flatpak" data-group="desk" aria-pressed="false">Flatpak</button><button type="button" class="chip" data-term="Docker" data-group="kernel" aria-pressed="false">Docker</button><button type="button" class="chip" data-term="glibc" data-group="system" aria-pressed="false">glibc</button><button type="button" class="chip" data-term="Bash" data-group="system" aria-pressed="false">Bash</button><button type="button" class="chip" data-term="UEFI" data-group="ground" aria-pressed="false">UEFI</button><button type="button" class="chip" data-term="Fedora" data-group="builder" aria-pressed="false">Fedora</button><button type="button" class="chip" data-term="KDE Plasma" data-group="desk" aria-pressed="false">KDE Plasma</button><button type="button" class="chip" data-term="Android" data-group="kernel" aria-pressed="false">Android</button><button type="button" class="chip" data-term="Kernel" data-group="kernel" aria-pressed="false">Kernel</button><button type="button" class="chip" data-term="initramfs" data-group="ground" aria-pressed="false">initramfs</button></div>

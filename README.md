@@ -4,7 +4,7 @@ Plain-language illustrated explainer pages, grouped by topic, with one search ac
 
 ## Layout
 
-- `src/<topic>/<page>.html` is a finished page. An optional `<page>.json` next to it holds `summary`, `tags`, `added`, `title` and `examples`.
+- `src/<topic>/<page>.html` is a finished page. An optional `<page>.json` next to it holds `summary`, `tags`, `date`, `added`, `title` and `examples`. `date` is the article's own date (for a video page, the day the video was published): it is shown on the page where the page has `<time data-ss-date></time>` (otherwise in the breadcrumb bar), on cards and in search results, and newer pages get a small boost in search. Search also has a "Newest" sort.
 - `assets/` is the shared header, footer, styles and search script that the build injects into every page.
 - `tools/build.py` builds the whole site (home page, topic pages, search page, `search-index.json`) into `public/`.
 - `tools/deploy.sh` runs on the VM: pull, build, publish to nginx.
