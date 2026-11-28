@@ -11,7 +11,7 @@ fi
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 ME="$(whoami)"
 echo "== 1/5 system packages"
-sudo apt-get install -y python3-venv python3-pip
+sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y python3-venv python3-pip
 
 echo "== 2/5 python environment ($REPO/.venv)"
 [ -d "$REPO/.venv" ] || python3 -m venv "$REPO/.venv"
