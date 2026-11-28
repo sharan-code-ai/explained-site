@@ -282,7 +282,7 @@ def main():
 
     # search page
     (out / "search").mkdir(exist_ok=True)
-    sp_main = (f'<h1 class="ss-page-h1">Search</h1><p class="ss-page-sub">One search across every topic on the site.</p>'
+    sp_main = (f'<h1 class="ss-page-h1">Search</h1><p class="ss-page-sub">One search across every topic. It matches meaning as well as exact words.</p>'
                f'<div style="margin-top:18px;max-width:760px">{search_form("ss-q-main")}</div>'
                f'<div id="ss-filter" class="ss-chips" style="margin-top:14px"></div><p id="ss-count" class="ss-count" aria-live="polite"></p>'
                f'<div id="ss-results" class="ss-results" role="list"></div>')

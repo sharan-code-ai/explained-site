@@ -3,7 +3,7 @@
    and results come from the server instead (the browser falls back to the local index if it is down). */
 (function () {
   'use strict';
-  var API = null;                       // e.g. '/api/search'
+  var API = '/api/search';              // meaning-based search on the server; set to null to use only the in-browser keyword search
   var INDEX_URL = '/search-index.json';
   var STOP = {a:1,an:1,the:1,of:1,in:1,on:1,to:1,and:1,or:1,is:1,are:1,was:1,were:1,for:1,with:1,by:1,at:1,from:1,it:1,this:1,that:1,do:1,does:1,did:1,be:1,as:1,i:1,me:1,my:1,about:1,what:1,why:1,how:1};
   var data = null, loading = null;
@@ -92,9 +92,11 @@
   function search(q, cat) {
     if (API) {
       var url = API + '?q=' + encodeURIComponent(q) + (cat ? '&cat=' + encodeURIComponent(cat) : '');
-      return fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var ctl = window.AbortController ? new AbortController() : null, timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : null;
+      return fetch(url, ctl ? {signal: ctl.signal} : undefined).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        clearTimeout(timer);
         return (j.results || []).map(function (r) { r.group = r.group || ''; return r; });
-      }).catch(function () { return load().then(function () { return localSearch(q, cat); }); });
+      }).catch(function () { clearTimeout(timer); return load().then(function () { return localSearch(q, cat); }); });
     }
     return load().then(function () { return localSearch(q, cat); });
   }
@@ -116,7 +118,7 @@
   function bindSearch(form) {
     var input = form.querySelector('input'), panel = form.querySelector('.ss-panel');
     if (!input || !panel) return;
-    var timer = null, current = -1, token = 0, lastQ = '';
+    var timer = null, apiTimer = null, current = -1, token = 0, lastQ = '';
     function close() { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); current = -1; }
     function items() { return panel.querySelectorAll('.ss-hit'); }
     function select(n) {
@@ -129,16 +131,22 @@
     function run() {
       var q = input.value.trim(); lastQ = q;
       if (q.length < 2) { close(); return; }
-      var my = ++token;
+      var my = ++token, upgraded = false;
       panel.hidden = false; input.setAttribute('aria-expanded', 'true');
-      panel.innerHTML = '<p class="ss-status">Searching…</p>';
-      search(q).then(function (hits) {
-        if (my !== token) return;
+      if (!panel.innerHTML) panel.innerHTML = '<p class="ss-status">Searching…</p>';
+      function paint(hits) {
         hits = onePerPage(hits).slice(0, 6); current = -1;
         if (!hits.length) { panel.innerHTML = '<p class="ss-status">No matches for “' + esc(q) + '”. Try fewer or different words.</p>'; return; }
         panel.innerHTML = hits.map(function (h, i) { return hitHtml(h, q, i); }).join('') +
           '<a class="ss-all" href="/search/?q=' + encodeURIComponent(q) + '">See all results</a>';
-      });
+      }
+      if (API) {                                           // keyword results appear at once, the server's answer replaces them
+        load().then(function () { if (my === token && !upgraded) paint(localSearch(q)); }).catch(function () {});
+        clearTimeout(apiTimer);
+        apiTimer = setTimeout(function () { search(q).then(function (hits) { if (my === token) { upgraded = true; paint(hits); } }); }, 250);
+      } else {
+        search(q).then(function (hits) { if (my === token) paint(hits); });
+      }
     }
     input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 120); });
     input.addEventListener('focus', function () { load().catch(function () {}); if (input.value.trim().length >= 2 && panel.innerHTML) { panel.hidden = false; } });

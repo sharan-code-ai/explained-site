@@ -17,3 +17,15 @@ Plain-language illustrated explainer pages, grouped by topic, with one search ac
 ## Topics
 
 The topic folders are listed in `TOPICS` at the top of `tools/build.py`. A topic appears on the home page once it has `MIN_PAGES` pages.
+
+## Search
+
+Search is hybrid: meaning (embeddings) plus keywords (BM25).
+
+- `tools/index.py` embeds new or changed sections into `data/search.db` (SQLite). `deploy.sh` runs it on every deploy.
+- `tools/search_api.py` serves `/api/search` (nginx proxies `/api/` to it, rate-limited).
+- The embedding model is `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (works for Hindi too).
+- If the API is down, `assets/site.js` falls back to keyword search in the browser.
+- `tools/setup_search.sh` is the one-time VM setup. Tuning knobs (environment variables): `EXPLAINED_SEM_FLOOR`, `EXPLAINED_SEM_WINDOW`, `EXPLAINED_KW_COVERAGE`.
+
+Vectors are compared exactly with numpy, which is fast and simple at this size (thousands of sections). Past tens of thousands, swap in an approximate index.
