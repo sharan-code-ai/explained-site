@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why is everyone leaving New Zealand?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap">
+<style>
+:root{
+  /* Layout: one left-aligned reading column with a picture beside or under each idea;
+     a deep-sea hero carries a live flight map across the Tasman.
+     Colour has three fixed meanings: green = New Zealand, ochre = Australia, blue = the rest of the world. */
+  --bg:#f1f5f4;
+  --surface:#ffffff;
+  --ink:#10262b;
+  --muted:#4a5f63;
+  --line:#d3dedc;
+  --soft:#e3ebe9;
+  --neutral:#8fa3a5;
+  --nz:#12927a;
+  --au:#c97718;
+  --world:#4a6fc4;
+  --drop:#c8372a;
+  --sea:#0d3540;
+  --sea-soft:#b9d3d3;
+  --display:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a1c22; --surface:#10272e; --ink:#e6efed; --muted:#9fb4b5; --line:#1f3a42; --soft:#18343c; --neutral:#5d7479;
+    --nz:#25a888; --au:#cf8226; --world:#4a86cf; --drop:#ef6a57;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a1c22; --surface:#10272e; --ink:#e6efed; --muted:#9fb4b5; --line:#1f3a42; --soft:#18343c; --neutral:#5d7479;
+  --nz:#25a888; --au:#cf8226; --world:#4a86cf; --drop:#ef6a57;
+  color-scheme:dark;
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.65}
+@media (min-width:720px){body{font-size:1.0625rem}}
+b,strong,dt{font-weight:600}
+svg{max-width:100%}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--nz)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--world);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h2{font-weight:800;font-stretch:80%;font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.04;letter-spacing:-.01em;margin-bottom:.55em;max-width:21ch}
+h3{font-weight:700;font-stretch:88%;font-size:1.3rem;line-height:1.2;margin:1.5em 0 .4em}
+p{margin:0 0 1em}
+ul,ol{margin:0;padding:0}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+main > section{padding-block:clamp(48px,7vw,92px);border-top:1px solid var(--line)}
+.prose{max-width:60ch}
+.prose > :last-child{margin-bottom:0}
+.duo{display:grid;gap:clamp(24px,4vw,56px);align-items:start}
+@media (min-width:900px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.stack{display:grid;gap:clamp(16px,2.4vw,24px);min-width:0}
+.icon{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon.solid{fill:currentColor;stroke:none}
+
+/* ---------- figures ---------- */
+.fig{margin:0;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.6vw,26px)}
+.fig-title{font-size:1.15rem;line-height:1.25;margin:0 0 14px}
+.fig figcaption{font-size:.9rem;line-height:1.5;color:var(--muted);margin-top:14px}
+.fig > svg{display:block;width:100%;height:auto}
+.wrap .gap-top{margin-top:clamp(28px,4vw,48px)}
+.d-label{font-family:var(--body);font-size:13px;font-weight:600;fill:var(--ink)}
+.d-sub{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.t-down{fill:var(--drop)}
+.t-up{fill:var(--nz)}
+.key{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.92rem}
+.legend li{display:flex;align-items:center;gap:8px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--sea);color:#fff;padding-block:clamp(28px,5vw,60px)}
+.hero-grid{display:grid;gap:clamp(18px,4vw,44px);align-items:center}
+@media (min-width:960px){.hero-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+.hero h1{font-weight:800;font-stretch:76%;font-size:clamp(2.75rem,6.2vw,4.6rem);line-height:.95;letter-spacing:-.015em;margin-bottom:.34em}
+.lede{font-size:1.18em;line-height:1.5;color:var(--sea-soft);max-width:34ch}
+.hero-src{font-size:.92rem;color:var(--sea-soft);margin:0}
+.hero-src a{color:#fff;text-decoration-color:#25a888}
+.hero-map{margin:0;min-width:0}
+.map-crop{overflow:hidden}
+.map-crop svg{display:block;width:100%;height:auto}
+@media (max-width:719px){
+  .map-crop{margin-right:calc(-1 * clamp(16px,4vw,40px))}
+  .map-crop svg{width:150.8%;max-width:none;margin-left:-50.8%}
+}
+.hero-map figcaption{font-size:.88rem;line-height:1.45;color:var(--sea-soft);margin-top:10px}
+.m-grat path{fill:none;stroke:#fff;stroke-opacity:.07}
+.m-au{fill:#cf8226}
+.m-nz{fill:#25a888}
+.m-route{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:2.2;stroke-dasharray:.1 8;stroke-linecap:round}
+.m-plane{fill:#fff}
+.m-dot{fill:#fff;stroke:#0d3540;stroke-width:2.5}
+.m-city{font-family:var(--display);font-stretch:90%;font-size:23px;font-weight:600;letter-spacing:.01em;fill:#fff}
+.m-country{font-family:var(--display);font-weight:800;font-stretch:76%}
+.m-country-au{font-size:42px;fill:#0d3540;fill-opacity:.62}
+.m-country-nz{font-size:32px;fill:#fff}
+.m-sea{font-family:var(--display);font-stretch:100%;font-weight:500;font-size:20px;letter-spacing:.22em;fill:#b9d3d3;fill-opacity:.75}
+.m-big{font-family:var(--display);font-weight:800;font-stretch:76%;font-size:84px;fill:#fff}
+.m-note{font-family:var(--display);font-stretch:96%;font-weight:400;font-size:24px;fill:#b9d3d3}
+
+/* ---------- the short version ---------- */
+.short{padding-block:clamp(36px,5vw,64px)}
+.steps{list-style:none;display:grid;gap:22px}
+@media (min-width:640px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.steps a{display:block;height:100%;text-decoration:none;border-top:4px solid var(--ink);padding-top:12px}
+.steps .num{display:block;font-family:var(--display);font-weight:800;font-stretch:76%;font-size:3.2rem;line-height:1}
+.steps h3{margin:.25em 0 .3em;font-size:1.3rem}
+.steps p{font-size:.98rem;line-height:1.5;color:var(--muted);margin:0 0 .6em}
+.steps .more{font-size:.9rem;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--nz)}
+.steps a:hover .more{text-decoration-color:currentColor}
+.twist{margin:28px 0 0;max-width:60ch}
+
+/* ---------- who ---------- */
+.signs{list-style:none;display:grid;gap:10px}
+.signs li{padding-left:22px;position:relative}
+.signs li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--nz)}
+.tickets{display:grid;gap:14px}
+.ticket{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 92px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.ticket::before,.ticket::after{content:"";position:absolute;right:92px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--line);transform:translateX(50%)}
+.ticket::before{top:-10px}
+.ticket::after{bottom:-10px}
+.ticket-main{padding:16px 18px}
+.ticket-kind{font-family:var(--display);font-weight:800;font-stretch:80%;font-size:1.35rem;line-height:1.1;margin:0 0 6px}
+.ticket-route{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:600;font-size:.98rem;margin:0 0 8px}
+.ticket-route .icon{width:22px;height:22px}
+.ticket-main p:last-child{margin:0;font-size:.95rem;line-height:1.5;color:var(--muted)}
+.ticket-stub{border-left:2px dashed var(--line);display:grid;place-content:center;justify-items:center;gap:4px;padding:10px 8px;text-align:center;font-size:.82rem;line-height:1.25;font-weight:600}
+.ticket-stub .icon{width:30px;height:30px}
+.ticket.return .ticket-stub .icon{color:var(--nz)}
+.ticket.oneway .ticket-stub .icon{color:var(--au)}
+.dots{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:flex-start}
+.dotgroup b{display:block;font-size:.98rem;line-height:1.3}
+.dotgroup .count{display:block;font-size:.9rem;color:var(--muted);margin-bottom:10px}
+.dotgrid{display:grid;grid-template-columns:repeat(10,12px);gap:5px}
+.dotgrid.away{grid-template-columns:repeat(5,12px)}
+.dotgrid i{width:12px;height:12px;border-radius:50%;background:var(--nz);display:block}
+.dotgrid.away i{background:transparent;border:3px solid var(--nz)}
+
+/* ---------- pull ---------- */
+.reasons{list-style:none;display:grid;gap:22px;margin-block:clamp(24px,3.4vw,40px)}
+@media (min-width:760px){.reasons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reasons li{border-top:1px solid var(--line);padding-top:16px}
+.reasons .icon{width:34px;height:34px;color:var(--au)}
+.reasons h3{margin:.35em 0 .3em;font-size:1.25rem}
+.reasons p{margin:0;font-size:.98rem;line-height:1.55;color:var(--muted)}
+.pay-control{display:grid;gap:6px;margin-bottom:20px}
+.pay-control label{font-weight:600;font-size:.98rem}
+.pay-control input{width:100%;height:32px;margin:0;accent-color:var(--nz)}
+.pay-scale{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:baseline;margin-bottom:16px}
+.bar-label{font-size:.95rem;display:flex;align-items:center;gap:8px}
+.bar-value{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums;text-align:right}
+.track{grid-column:1/-1;display:flex;gap:2px;height:22px}
+.bar{height:100%;border-radius:0 4px 4px 0;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.nz-fill{background:var(--nz)}
+.au-fill{background:var(--au)}
+.world-fill{background:var(--world)}
+.bar.flat{border-radius:0}
+.bar.range{opacity:.45}
+.pay-extra{font-weight:600;margin:0}
+.unit-row{display:grid;grid-template-columns:7.4em minmax(0,1fr);align-items:center;gap:10px;margin-bottom:10px;font-size:.95rem}
+@media (max-width:519px){.unit-row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.units{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.units i{width:28px;height:28px;border-radius:4px;display:block}
+.units .plus{font-weight:600;font-size:1.2rem;margin-left:5px;line-height:1}
+
+/* ---------- push ---------- */
+.coins{display:grid;grid-template-columns:repeat(10,minmax(0,30px));gap:6px;margin-bottom:14px}
+.coins i{aspect-ratio:1;border-radius:50%;border:3px solid var(--neutral);display:block}
+.coins i.in{background:var(--nz);border-color:var(--nz)}
+.coins i.maybe{border-color:var(--nz);background:linear-gradient(90deg,var(--nz) 50%,transparent 50%)}
+.key.hollow{background:transparent;border:2.5px solid var(--neutral);border-radius:50%}
+.key.round{border-radius:50%}
+.brick-row{margin-bottom:16px;max-width:620px}
+.brick-row:last-of-type{margin-bottom:0}
+.brick-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;font-size:.95rem;line-height:1.35;margin-bottom:6px}
+.brick-head span:first-child{flex:1 1 13em}
+.brick-head span:last-child{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bricks{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.bricks i{height:24px;border-radius:3px;background:var(--neutral);display:block}
+.bricks.homes i{background:var(--nz)}
+.qa-fence{fill:none;stroke:var(--neutral);stroke-width:2;stroke-linecap:round}
+.qa-lawn{fill:var(--nz);fill-opacity:.2}
+.qa-trunk{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.qa-leaf{fill:var(--nz)}
+.qa-solid{fill:var(--ink)}
+.qa-wall{fill:var(--surface);stroke:var(--ink);stroke-width:2.5}
+.qa-pane{fill:var(--soft);stroke:var(--ink);stroke-width:2}
+.qa-line{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.qa-door{fill:var(--nz)}
+.qa-bed{fill:var(--soft);stroke:var(--ink);stroke-width:2}
+.qa-sprout{fill:none;stroke:var(--nz);stroke-width:2.5;stroke-linecap:round}
+.qa-bat{fill:none;stroke:var(--au);stroke-width:7;stroke-linecap:round}
+.qa-ball{fill:var(--drop)}
+.qa-label{font-family:var(--body);font-size:14px;fill:var(--muted)}
+.pz-base{fill:var(--soft);stroke:var(--ink);stroke-width:2}
+.pz-cut{fill:none;stroke:var(--ink);stroke-width:1.5}
+.pz-slice{fill:var(--nz)}
+
+/* ---------- burst ---------- */
+.drop-row{margin-bottom:20px}
+.drop-row:last-of-type{margin-bottom:0}
+.drop-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.fall{font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.fall::before{content:"";border:6px solid transparent;border-top:9px solid var(--drop);border-bottom:0}
+.drop-bar{display:flex;gap:2px;height:20px}
+.drop-bar .now{background:var(--nz);width:var(--w)}
+.drop-bar .lost{flex:1;background:var(--drop);opacity:.3;border-radius:0 4px 4px 0}
+.drop-eg{font-size:.88rem;color:var(--muted);margin:6px 0 0}
+.sq-row{display:grid;grid-template-columns:9.6em minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px;font-size:.95rem;font-weight:600}
+.sq-arrow{height:22px;display:block;clip-path:polygon(0 30%,calc(100% - 16px) 30%,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,calc(100% - 16px) 70%,0 70%)}
+.sq-arrow.price{width:94%;background:var(--drop)}
+.sq-arrow.wage{width:56%;background:var(--neutral)}
+.chain{list-style:none;display:grid;gap:26px;max-width:480px;margin-top:18px}
+.chain li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.chain li:not(:last-child)::after{content:"";position:absolute;left:34px;bottom:-18px;border:7px solid transparent;border-top:9px solid var(--neutral);border-bottom:0;transform:translateX(-50%)}
+.chain-ic{grid-row:span 2;width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.chain-ic .icon{width:24px;height:24px}
+.chain b{font-size:1rem;line-height:1.3;align-self:end}
+.chain small{font-size:.86rem;line-height:1.35;color:var(--muted);align-self:start}
+.chain li.one b{grid-row:span 2;align-self:center}
+@media (min-width:1000px){
+  .chain{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;max-width:none}
+  .chain li{grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;padding:14px}
+  .chain li:not(:last-child)::after{left:auto;right:-17px;bottom:auto;top:35px;border:7px solid transparent;border-left:9px solid var(--neutral);border-right:0;transform:translateY(-50%)}
+  .chain-ic{grid-row:auto}
+  .chain li.one b{grid-row:auto;align-self:start}
+}
+
+/* ---------- swap ---------- */
+.tub{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pipe{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.water{fill:var(--nz);fill-opacity:.22}
+.water-line{fill:none;stroke:var(--nz);stroke-width:2.5}
+.old-line{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4}
+.rise{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drip{fill:var(--nz)}
+.fig > svg.bath{max-width:440px;margin-inline:auto}
+.people{display:flex;flex-wrap:wrap;gap:4px}
+.people .icon{width:30px;height:30px;color:var(--neutral)}
+.people .icon.on{color:var(--world)}
+.inline-fig{margin:1.2em 0}
+.inline-fig p{margin:8px 0 0;font-size:.92rem;line-height:1.5;color:var(--muted)}
+
+/* ---------- snowball ---------- */
+.loop{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);grid-template-rows:auto 44px auto}
+.loop-card{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600;font-size:.98rem;line-height:1.3;min-height:88px;display:flex;align-items:center}
+.loop-arrow{display:grid;place-items:center;color:var(--muted)}
+.loop-arrow .icon{width:24px;height:24px}
+.loop-arrow.down .icon{transform:rotate(90deg)}
+.loop-arrow.left .icon{transform:rotate(180deg)}
+.loop-arrow.up .icon{transform:rotate(270deg)}
+.loop .a{grid-area:1/1}.loop .ab{grid-area:1/2}.loop .b{grid-area:1/3}.loop .bc{grid-area:2/3}.loop .c{grid-area:3/3}.loop .cd{grid-area:3/2}.loop .d{grid-area:3/1}.loop .da{grid-area:2/1}.loop .snow{grid-area:2/2}
+.snow{display:grid;place-items:center}
+.snow i{width:26px;height:26px;border-radius:50%;background:var(--surface);border:3px solid var(--au);display:block}
+
+/* ---------- winners ---------- */
+.split{display:grid;gap:clamp(20px,3vw,36px);align-items:center;margin-top:clamp(20px,3vw,32px)}
+@media (min-width:900px){.split{grid-template-columns:minmax(0,1fr) minmax(0,400px) minmax(0,1fr)}}
+.split .fig{max-width:420px;width:100%;justify-self:center}
+.side h3{margin-top:0;display:flex;align-items:center;gap:10px}
+.side h3::before{content:"";border:7px solid transparent}
+.side.down h3::before{border-top:11px solid var(--drop);border-bottom:0}
+.side.up h3::before{border-bottom:11px solid var(--nz);border-top:0}
+.side ul{list-style:none;display:grid;gap:10px}
+.side li{border-top:1px solid var(--line);padding-top:10px;line-height:1.45}
+.side li b{display:block}
+.side li span{color:var(--muted);font-size:.95rem}
+.s-land{fill:var(--soft);stroke:var(--neutral);stroke-width:1.5;stroke-linejoin:round}
+.s-dot{stroke:var(--surface);stroke-width:2.5}
+.s-label{font-family:var(--body);font-size:17px;font-weight:600;fill:var(--ink)}
+.s-sub{font-family:var(--body);font-size:15px;fill:var(--muted)}
+.s-down{fill:var(--drop)}
+.s-up{fill:var(--nz)}
+
+/* ---------- rich ---------- */
+.deal{list-style:none;display:grid;gap:10px;counter-reset:deal;margin:0 0 20px}
+.deal li{counter-increment:deal;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;line-height:1.45}
+.deal li::before{content:counter(deal);width:34px;height:34px;border-radius:50%;background:var(--world);color:#fff;font-family:var(--display);font-weight:800;display:grid;place-items:center}
+.deal li span{padding-top:4px}
+.weeks{display:block;width:100%;height:auto}
+.wk{fill:var(--soft)}
+.wk.on{fill:var(--world)}
+.sub-fig{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.sub-fig p{margin:10px 0 0;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.sub-fig .fig-title{margin-bottom:12px}
+.people.big .icon{width:38px;height:38px}
+
+/* ---------- fixes ---------- */
+.ideas{list-style:none;display:grid;gap:22px;margin-block:clamp(20px,3vw,32px)}
+@media (min-width:760px){.ideas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ideas li{border-top:4px solid var(--nz);padding-top:14px}
+.ideas .icon{width:34px;height:34px;color:var(--nz)}
+.ideas h3{margin:.35em 0 .3em;font-size:1.25rem}
+.ideas p{margin:0;font-size:.98rem;line-height:1.55;color:var(--muted)}
+.fig > svg.tug-svg{max-width:520px;margin:0 auto 18px}
+.tug-ground{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}
+.tug-mid{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4}
+.tug-line{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.tug-flag{fill:var(--drop);stroke:var(--surface);stroke-width:2.5}
+.tug-head{fill:var(--ink)}
+.tug-limb{fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.tug{display:grid;gap:16px 44px}
+@media (min-width:640px){.tug{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tug-side b{display:block;font-family:var(--display);font-weight:700;font-stretch:88%;font-size:1.15rem;line-height:1.25;margin-bottom:4px}
+.tug-side p{margin:0;font-size:.96rem;line-height:1.55;color:var(--muted)}
+.closing{font-family:var(--display);font-weight:700;font-stretch:84%;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.22;max-width:30ch;margin:clamp(28px,4vw,48px) 0 0;text-wrap:balance}
+
+/* ---------- words and numbers ---------- */
+.words{display:grid;gap:20px 48px;margin:0}
+@media (min-width:760px){.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.words div{border-top:1px solid var(--line);padding-top:12px}
+.words dt{font-weight:700}
+.words dd{margin:2px 0 0;color:var(--muted);font-size:.98rem;line-height:1.55}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;max-width:820px;font-size:.96rem;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+thead th{font-size:.86rem;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:400;min-width:13em}
+td{font-weight:600;font-variant-numeric:tabular-nums}
+.notes{font-size:.9rem;line-height:1.55;color:var(--muted);max-width:70ch;margin-top:18px}
+.notes p{margin:0 0 .7em}
+footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:.9rem;line-height:1.55;color:var(--muted)}
+footer p{max-width:70ch;margin:0 0 .7em}
+footer ul{list-style:none;display:grid;gap:6px;max-width:70ch}
+
+/* ---------- motion ---------- */
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+@keyframes drift{from{opacity:0;transform:translateX(-60px)}}
+@keyframes grow-x{from{transform:scaleX(.08)}}
+@keyframes shrink{from{width:100%}}
+@keyframes lit{0%,13%{background:var(--drop);color:#fff}17%,100%{background:var(--soft);color:inherit}}
+@keyframes lit-card{0%,22%{border-color:var(--au)}27%,100%{border-color:var(--line)}}
+@keyframes roll{from{transform:scale(.55)}to{transform:scale(1.35)}}
+@keyframes sway{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:no-preference){
+  .is-in .bricks i{animation:pop .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 45ms)}
+  .is-in .dotgrid.away i{animation:drift .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
+  .is-in .drop-bar .now{animation:shrink 1.3s cubic-bezier(.6,0,.2,1) .25s both}
+  .is-in .sq-arrow{transform-origin:left center;animation:grow-x .9s cubic-bezier(.2,.7,.2,1) both}
+  .is-in .sq-arrow.wage{animation-delay:.25s}
+  .is-live .chain-ic{animation:lit 9s linear infinite;animation-delay:calc(var(--i) * 1.5s)}
+  .is-live .loop-card{animation:lit-card 7.2s linear infinite;animation-delay:calc(var(--i) * 1.8s)}
+  .is-live .snow i{animation:roll 7.2s cubic-bezier(.4,0,.6,1) infinite}
+  .is-live .tug-team{animation:sway 4.5s ease-in-out infinite}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bar{transition:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M22 12 17 10.6h-3.5L9.5 3.5H7.3l2.3 7.1H5.5L3.8 8.2H2.2l1 3.8-1 3.8h1.6l1.7-2.4h4.1l-2.3 7.1h2.2l4-7.1H17z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3.6"/><path d="M4.5 21v-2.2a7.5 7.5 0 0 1 15 0V21z"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></symbol>
+    <symbol id="i-pay" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></symbol>
+    <symbol id="i-passport" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M9 17h6"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><path d="M2.5 19.5v-1a6 6 0 0 1 12 0v1"/><circle cx="17.5" cy="9.5" r="2.3"/><path d="M17 14.2a4.6 4.6 0 0 1 4.5 4.6v.7"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.5 4H5l2.3 10.5h10.2l2-7.5H6.2"/><circle cx="9" cy="18.6" r="1.5"/><circle cx="16.5" cy="18.6" r="1.5"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9.5 5 4.5h14l2 5z"/><path d="M5 9.5v10h14v-10"/><path d="M10 19.5v-5h4v5"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6v1.9"/><path d="M3 13h18"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6.5-6.5 4 4L21 7"/><path d="M15.5 7H21v5.5"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 20V10l6 3.5V10l6 3.5V5h5v15z"/><path d="M7 16.5h2M12.5 16.5h2"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4v4.5H9"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3.5 12h16.5M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8h17M15.5 3.5 20 8l-4.5 4.5"/><path d="M21 16H4M8.5 11.5 4 16l4.5 4.5"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Why is everyone leaving New&nbsp;Zealand?</h1>
+      <p class="lede">From the outside, New Zealand looks close to perfect: safe, beautiful and calm. Yet tens of thousands of its own people move next door to Australia every year. Here is why, in plain words and pictures.</p>
+      <p class="hero-src">Based on the video <a href="https://www.youtube.com/watch?v=zIxTKc67tHU">Why Is Everyone Leaving New Zealand?</a></p>
+    </div>
+    <figure class="hero-map" data-live>
+      <div class="map-crop"><svg viewBox="0 0 980 624" role="img" aria-label="Map of Australia and New Zealand with planes flying west across the Tasman Sea, from Auckland, Wellington and Christchurch to Brisbane, Sydney and Melbourne. More than 41,000 New Zealand citizens moved to Australia in 2025, about 112 a day.">
+<g class="m-grat"><path d="M123.0,0V624"/><path d="M252.4,0V624"/><path d="M381.9,0V624"/><path d="M511.3,0V624"/><path d="M640.7,0V624"/><path d="M770.2,0V624"/><path d="M899.6,0V624"/><path d="M0,8.0H980"/><path d="M0,168.0H980"/><path d="M0,328.0H980"/><path d="M0,488.0H980"/></g>
+<path class="m-au" d="M414.2,19.2C417.1,26.2 426.5,70.4 431,80C435.6,89.6 447.2,91.2 450.5,96C453.7,100.8 454.5,111 456.9,118.4C459.4,125.8 464.4,146.8 469.9,155.2C475.4,163.6 494.5,177.6 500.9,185.6C507.4,193.6 515.7,211.4 521.7,219.2C527.6,227 545.1,241.4 548.8,248C552.6,254.6 550.5,266 551.4,272C552.4,278 555.8,291.8 556.6,296C557.4,300.2 558.5,301 557.9,305.6C557.3,310.2 552.6,327.2 551.4,332.8C550.3,338.4 550.9,345.2 548.8,350.4C546.7,355.6 537.2,369.4 534.6,374.4C532,379.4 529.7,386 528.1,390.4C526.5,394.8 523.8,404 521.7,409.6C519.6,415.2 512.6,430.4 511.3,435.2C510,440 514.1,445.6 510.9,448C507.7,450.4 491.2,451.2 485.4,454.4C479.6,457.6 470.2,472.8 464.7,473.6C459.2,474.4 446.1,461.3 441.4,460.8C436.7,460.3 432,469.4 427.2,469.6C422.3,469.8 407.6,464.1 402.6,462.4C397.6,460.7 389.9,459.2 387,456C384.1,452.8 381.7,441.6 379.3,436.8C376.8,432 370.4,420 367.6,417.6C364.9,415.2 357.9,419 357.3,417.6C356.6,416.2 362.8,410.8 362.4,406.4C362.1,402 355.8,387 354.7,382.4C353.5,377.8 354.3,369.2 353.4,369.6C352.4,370 350,381 346.9,385.6C343.8,390.2 332.7,406.4 328.8,406.4C324.9,406.4 318.6,389.8 315.8,385.6C313.1,381.4 308.7,375.8 306.8,372.8C304.8,369.8 305.3,364.2 300.3,361.6C295.3,359 274.4,352.8 266.7,352C258.9,351.2 246.4,353.6 238.2,355.2C229.9,356.8 208.7,361 200.6,364.8C192.5,368.6 180.1,382.4 173.5,385.6C166.8,388.8 154.8,388.8 147.6,390.4C140.3,392 121.7,396 115.2,398.4C108.7,400.8 102.7,409.6 95.8,409.6C88.8,409.6 64.2,401.6 59.5,398.4C54.9,395.2 57.4,386.2 58.2,384C59.1,381.8 64.9,383.8 66,380.8C67.1,377.8 68.3,366 67.3,360C66.3,354 60,339.2 58.2,332.8C56.5,326.4 54.4,314 53.1,308.8C51.8,303.6 50.2,296.6 47.9,291.2C45.6,285.8 35.8,271.2 34.9,265.6C34.1,260 40.5,252.4 41.4,246.4C42.4,240.4 41.9,223.8 42.7,217.6C43.5,211.4 45.8,199.8 47.9,196.8C50,193.8 55.3,196 59.5,193.6C63.8,191.2 75.9,180.2 81.5,177.6C87.2,175 98.1,175 104.8,172.8C111.6,170.6 130.1,164.6 135.9,160C141.7,155.4 148.4,142.2 151.4,136C154.5,129.8 158.2,111.8 160.5,110.4C162.8,109 167,125.6 169.6,124.8C172.2,124 178.1,109.6 181.2,104C184.3,98.4 190.3,84.6 194.2,80C198,75.4 207.9,66.2 212.3,67.2C216.7,68.2 224.9,85.6 229.1,88C233.3,90.4 243.4,89.4 245.9,86.4C248.5,83.4 247.7,69 249.8,64C251.9,59 259.2,50.8 262.8,46.4C266.3,42 273.9,30 278.3,28.8C282.7,27.6 292.9,35.2 297.7,36.8C302.6,38.4 311.8,40.8 317.1,41.6C322.5,42.4 338.8,40.2 340.4,43.2C342.1,46.2 332.3,60.4 330.1,65.6C327.8,70.8 320.7,80.4 322.3,84.8C323.9,89.2 338.8,97.2 343,100.8C347.2,104.4 351.8,110 356,113.6C360.2,117.2 372.1,127.8 376.7,129.6C381.2,131.4 389.3,131.2 392.2,128C395.1,124.8 398.5,113.8 400,104C401.4,94.2 402.9,59.6 403.9,49.6C404.8,39.6 406.5,27.8 407.7,24C409,20.2 411.3,12.2 414.2,19.2Z"/><path class="m-au" d="M442.7,499.2C445.3,499 458.2,505.4 463.4,505.6C468.6,505.8 480.9,499.2 484.1,500.8C487.4,502.4 489.3,514 489.3,518.4C489.3,522.8 486.2,532.8 484.1,536C482,539.2 475.5,543 472.5,544C469.4,545 462.3,546.2 459.5,544C456.8,541.8 452.6,531 450.5,526.4C448.4,521.8 443.7,510.6 442.7,507.2C441.7,503.8 440.1,499.4 442.7,499.2Z"/>
+<path class="m-nz" d="M805.1,398.4C805.3,397.8 807.7,397.3 809,398.4C810.3,399.5 813.5,405.6 815.5,407.2C817.4,408.8 822.9,409.4 824.6,411.2C826.2,413 828.1,418.4 829.1,421.6C830.1,424.8 831.1,434.3 832.3,436.8C833.5,439.3 837.9,442.3 838.8,441.6C839.7,440.9 838.5,431.6 839.4,431.2C840.4,430.8 845.2,436.1 846.6,438.4C847.9,440.7 848.7,447.5 850.4,449.6C852.2,451.7 859,454.4 860.8,455.2C862.6,456 863.1,456.8 864.7,456C866.2,455.2 871.1,449.4 873.1,448.8C875.1,448.2 880.3,449.5 880.9,451.2C881.4,452.9 878.5,460.4 877.6,462.4C876.7,464.4 874.4,465.5 873.7,467.2C873.1,468.9 873.4,475.3 872.4,476C871.5,476.7 867.6,472.6 866,473.1C864.4,473.6 860,478.8 859.5,480C859,481.2 863.2,479.6 862.1,482.4C861,485.2 853.4,498.5 850.4,502.4C847.5,506.3 841.1,512.7 838.8,513.6C836.4,514.5 832.8,510.2 831.7,509.6C830.5,509 829.3,509.7 829.7,508.8C830.1,507.9 833.9,504.1 834.9,502.4C835.9,500.7 837.5,497.1 837.5,495.2C837.5,493.3 836.4,488.9 834.9,487.2C833.4,485.5 827.9,482.9 825.8,481.6C823.8,480.3 819,477.9 818.7,476.8C818.4,475.7 821.9,474 823.3,472.8C824.6,471.6 828.7,469.2 829.7,467.2C830.8,465.2 831.3,458.6 831.7,456.8C832,455 832.4,454.1 832.3,452.8C832.2,451.5 831.5,447.9 831,446.4C830.5,444.9 829.2,442.8 828.4,440.8C827.6,438.8 825.8,432.7 824.6,430.4C823.3,428.1 819.5,424.2 818.1,422.4C816.7,420.6 814.5,417.4 813.5,416C812.6,414.6 811,412.8 810.3,411.2C809.6,409.6 808.4,404.8 807.7,403.2C807.1,401.6 805,399 805.1,398.4Z"/><path class="m-nz" d="M809.7,496C809.9,496.5 807.1,499.4 807.1,500C807.1,500.6 809,499.8 809.7,500.8C810.3,501.8 810.9,508.1 812.3,508C813.6,507.9 819,500.5 820.7,500C822.4,499.5 825.4,502.5 825.8,504C826.2,505.5 823.9,510.5 823.9,512C823.9,513.5 826.6,514.2 825.8,516C825.1,517.8 819.7,524.1 818.1,526.4C816.5,528.7 814.4,532.2 812.9,534.4C811.4,536.6 806.1,542.2 805.8,544C805.5,545.8 810.9,548 810.3,548.8C809.7,549.6 803.2,549.8 801.3,550.4C799.3,551 796.6,552.6 794.8,553.6C792.9,554.6 787.8,556.4 786.4,558.4C784.9,560.4 783.7,567.6 783.1,569.6C782.6,571.6 782.2,572.9 781.8,574.4C781.4,575.9 781.7,579.5 779.9,581.6C778.1,583.7 770.4,589.6 767.6,591.2C764.8,592.8 759.6,594.4 757.2,594.7C754.9,595 750.4,594.2 748.8,593.6C747.2,593 745.7,590.4 744.3,589.6C742.9,588.8 740.1,587.6 737.8,587.2C735.6,586.8 727.9,587 726.2,586.4C724.5,585.8 723.9,584.1 724.2,582.4C724.6,580.7 726.6,575.4 728.8,572.8C730.9,570.2 738.8,564.2 741.7,561.6C744.6,559 750.1,553.5 752.1,552C754,550.5 755.3,550.8 757.2,549.6C759.2,548.4 764.4,544.7 767.6,542.4C770.8,540.1 780.2,533.1 782.5,531.2C784.7,529.3 784.9,529.1 785.7,527.2C786.5,525.3 787.5,518.4 789,516C790.4,513.6 796.2,509.9 797.4,508C798.6,506.1 797.7,502.3 798.7,500.8C799.6,499.3 803.8,496.6 805.1,496C806.5,495.4 809.4,495.5 809.7,496Z"/><path class="m-nz" d="M739.1,596C740.4,595.7 746,596.8 746.9,597.6C747.8,598.4 747.2,601.5 746.2,602.4C745.3,603.3 740.3,605.1 739.1,604.8C737.9,604.5 736.5,601.1 736.5,600C736.5,598.9 737.8,596.3 739.1,596Z"/>
+<text class="m-country m-country-au" x="372" y="340">Australia</text>
+<text class="m-country m-country-nz" x="800" y="380">New Zealand</text>
+<text class="m-sea" x="606" y="592" text-anchor="middle">Tasman Sea</text>
+<path id="r1" class="m-route" d="M831.8,437.6Q688.9,352.8 527.0,389.9"/><path id="r2" class="m-route" d="M831.8,437.6Q713.7,320.4 550.5,287.5"/><path id="r3" class="m-route" d="M832.1,508.6Q646.3,430.6 446.1,453.0"/><path id="r4" class="m-route" d="M804.4,544.5Q684.2,433.9 527.0,389.9"/><path id="r5" class="m-route" d="M804.4,544.5Q632.5,470.1 446.1,453.0"/>
+<path class="m-plane" d="M10.5,0L5.5,-1.7L1.5,-1.7L-3.6,-9.6L-6.2,-9.6L-3.4,-1.7L-8.2,-1.7L-10.3,-4.7L-12.2,-4.7L-11,0L-12.2,4.7L-10.3,4.7L-8.2,1.7L-3.4,1.7L-6.2,9.6L-3.6,9.6L1.5,1.7L5.5,1.7Z"><animateMotion dur="11s" begin="-2s" repeatCount="indefinite" rotate="auto"><mpath href="#r1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="11s" begin="-2s" repeatCount="indefinite"/></path><path class="m-plane" d="M10.5,0L5.5,-1.7L1.5,-1.7L-3.6,-9.6L-6.2,-9.6L-3.4,-1.7L-8.2,-1.7L-10.3,-4.7L-12.2,-4.7L-11,0L-12.2,4.7L-10.3,4.7L-8.2,1.7L-3.4,1.7L-6.2,9.6L-3.6,9.6L1.5,1.7L5.5,1.7Z"><animateMotion dur="11s" begin="-7.5s" repeatCount="indefinite" rotate="auto"><mpath href="#r1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="11s" begin="-7.5s" repeatCount="indefinite"/></path><path class="m-plane" d="M10.5,0L5.5,-1.7L1.5,-1.7L-3.6,-9.6L-6.2,-9.6L-3.4,-1.7L-8.2,-1.7L-10.3,-4.7L-12.2,-4.7L-11,0L-12.2,4.7L-10.3,4.7L-8.2,1.7L-3.4,1.7L-6.2,9.6L-3.6,9.6L1.5,1.7L5.5,1.7Z"><animateMotion dur="12s" begin="-5s" repeatCount="indefinite" rotate="auto"><mpath href="#r2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="12s" begin="-5s" repeatCount="indefinite"/></path><path class="m-plane" d="M10.5,0L5.5,-1.7L1.5,-1.7L-3.6,-9.6L-6.2,-9.6L-3.4,-1.7L-8.2,-1.7L-10.3,-4.7L-12.2,-4.7L-11,0L-12.2,4.7L-10.3,4.7L-8.2,1.7L-3.4,1.7L-6.2,9.6L-3.6,9.6L1.5,1.7L5.5,1.7Z"><animateMotion dur="13s" begin="-9s" repeatCount="indefinite" rotate="auto"><mpath href="#r3"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="13s" begin="-9s" repeatCount="indefinite"/></path><path class="m-plane" d="M10.5,0L5.5,-1.7L1.5,-1.7L-3.6,-9.6L-6.2,-9.6L-3.4,-1.7L-8.2,-1.7L-10.3,-4.7L-12.2,-4.7L-11,0L-12.2,4.7L-10.3,4.7L-8.2,1.7L-3.4,1.7L-6.2,9.6L-3.6,9.6L1.5,1.7L5.5,1.7Z"><animateMotion dur="11.5s" begin="-1s" repeatCount="indefinite" rotate="auto"><mpath href="#r4"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="11.5s" begin="-1s" repeatCount="indefinite"/></path><path class="m-plane" d="M10.5,0L5.5,-1.7L1.5,-1.7L-3.6,-9.6L-6.2,-9.6L-3.4,-1.7L-8.2,-1.7L-10.3,-4.7L-12.2,-4.7L-11,0L-12.2,4.7L-10.3,4.7L-8.2,1.7L-3.4,1.7L-6.2,9.6L-3.6,9.6L1.5,1.7L5.5,1.7Z"><animateMotion dur="14s" begin="-6s" repeatCount="indefinite" rotate="auto"><mpath href="#r5"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="14s" begin="-6s" repeatCount="indefinite"/></path>
+<circle class="m-dot" cx="550.5" cy="287.5" r="5.5"/><circle class="m-dot" cx="527.0" cy="389.9" r="5.5"/><circle class="m-dot" cx="446.1" cy="453.0" r="5.5"/><circle class="m-dot" cx="831.8" cy="437.6" r="5.5"/><circle class="m-dot" cx="832.1" cy="508.6" r="5.5"/><circle class="m-dot" cx="804.4" cy="544.5" r="5.5"/>
+<text class="m-city" x="539.5" y="294.0" text-anchor="end">Brisbane</text><text class="m-city" x="516.0" y="396.4" text-anchor="end">Sydney</text><text class="m-city" x="435.1" y="459.5" text-anchor="end">Melbourne</text><text class="m-city" x="845.8" y="426.6" text-anchor="start">Auckland</text><text class="m-city" x="852.1" y="520.6" text-anchor="start">Wellington</text><text class="m-city" x="817.4" y="551.5" text-anchor="start">Christchurch</text>
+<text class="m-big" x="598" y="150">41,000+</text>
+<text class="m-note" x="600" y="192">New Zealand citizens moved</text>
+<text class="m-note" x="600" y="222">to Australia in 2025.</text>
+<text class="m-note" x="600" y="252">That is about 112 a day.</text>
+</svg></div>
+      <figcaption>The dotted lines are flights across the Tasman Sea, the stretch of water between the two countries. In the first three months of 2026, citizen departures to Australia reached their highest level in 13 years.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<section class="short" aria-labelledby="h-short" style="border-top:0">
+  <div class="wrap">
+    <h2 id="h-short">The short version</h2>
+    <ol class="steps">
+      <li><a href="#pull"><span class="num">1</span><h3>Australia pays more</h3><p>The same job pays about a third more there, and New Zealanders can move without a visa.</p><span class="more">See the pull</span></a></li>
+      <li><a href="#push"><span class="num">2</span><h3>New Zealand bet on houses</h3><p>For decades, families put most of their savings into homes instead of businesses.</p><span class="more">See the bet</span></a></li>
+      <li><a href="#burst"><span class="num">3</span><h3>The bet went wrong</h3><p>House prices dropped, living costs rose faster than pay, and people felt poorer.</p><span class="more">See what happened</span></a></li>
+      <li><a href="#snowball"><span class="num">4</span><h3>Leaving became normal</h3><p>Once enough friends and family have gone, following them feels easy.</p><span class="more">See the snowball</span></a></li>
+    </ol>
+    <p class="twist"><b>And one twist.</b> While workers leave, wealthy foreigners are moving in on a special investor visa. <a href="#rich">See who is arriving</a>.</p>
+  </div>
+</section>
+
+<section id="who" aria-labelledby="h-who">
+  <div class="wrap duo">
+    <div class="prose">
+      <h2 id="h-who">Who is leaving has changed</h2>
+      <p>New Zealanders, often called Kiwis, have always travelled. Spending a few years abroad when you are young is so common that it has its own name: the OE, short for overseas experience. The plan was usually to come home afterwards.</p>
+      <p>The people leaving now are different. More of them are over 30. They have careers, and many are taking their children with them. The video calls this new and worrying, because these are the experienced workers a country most needs to keep.</p>
+      <h3>What it looks like in everyday life</h3>
+      <ul class="signs">
+        <li>One parent says the number of pupils at their children's school has dropped a lot, because so many families have moved to Australia.</li>
+        <li>Another person has three brothers living in Melbourne. In the end, their parents moved there too.</li>
+        <li>Even former prime minister Jacinda Ardern has chosen Sydney as her family's base.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <div class="tickets">
+        <div class="ticket return">
+          <div class="ticket-main">
+            <p class="ticket-kind">Return ticket</p>
+            <p class="ticket-route">New Zealand <svg class="icon" viewBox="0 0 24 24" role="img" aria-label="and back"><use href="#i-swap"/></svg> the world</p>
+            <p>The old habit. Young Kiwis spend a few years working and travelling, then fly home.</p>
+          </div>
+          <div class="ticket-stub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-return"/></svg>Young adults</div>
+        </div>
+        <div class="ticket oneway">
+          <div class="ticket-main">
+            <p class="ticket-kind">One-way ticket</p>
+            <p class="ticket-route">New Zealand <svg class="icon" viewBox="0 0 24 24" role="img" aria-label="to"><use href="#i-arrow"/></svg> Australia</p>
+            <p>The new wave. Workers over 30 and whole families, who may not come back.</p>
+          </div>
+          <div class="ticket-stub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>Now also over 30</div>
+        </div>
+      </div>
+      <figure class="fig" data-once>
+        <h3 class="fig-title">Where Kiwis live</h3>
+        <div class="dots" role="img" aria-label="53 dots for the 5.3 million people in New Zealand and 10 dots for the more than 1 million Kiwis overseas.">
+          <div class="dotgroup"><b>In New Zealand</b><span class="count">about 5.3 million people</span><div class="dotgrid"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i></div></div>
+          <div class="dotgroup"><b>Kiwis living overseas</b><span class="count">more than 1 million</span><div class="dotgrid away"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div></div>
+        </div>
+        <figcaption>Each dot stands for 100,000 people. For every five people living in New Zealand, about one Kiwi lives abroad. Few rich countries have so many of their people overseas, and those who left are, on average, highly skilled.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="pull" aria-labelledby="h-pull">
+  <div class="wrap">
+    <div class="prose">
+      <h2 id="h-pull">Australia pays more, and the door is open</h2>
+      <p>Picture two shops on the same street. They do the same work and speak the same language, but one pays its staff about a third more. And nobody stops you from changing jobs. Plenty of people would switch. For a New Zealander, Australia is that second shop.</p>
+    </div>
+    <ul class="reasons">
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-passport"/></svg><h3>No visa needed</h3><p>Since the 1970s the two countries have worked almost like one job market. A Kiwi can move to Australia and start work straight away. Australians can do the same in New Zealand.</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-people"/></svg><h3>You fit right in</h3><p>Your qualifications are understood, the culture is similar, and Australian employers come to New Zealand looking for staff.</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pay"/></svg><h3>More money for the same work</h3><p>On average, the same job pays 30% to 40% more in Australia.</p></li>
+    </ul>
+    <div class="duo">
+      <figure class="fig">
+        <h3 class="fig-title">Same job, two pay packets</h3>
+        <div class="pay-control">
+          <label for="salary">Slide to set a yearly salary in New Zealand</label>
+          <input type="range" id="salary" min="40000" max="150000" step="5000" value="70000">
+          <div class="pay-scale" aria-hidden="true"><span>$40,000</span><span>$150,000</span></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label"><i class="key nz-fill"></i>In New Zealand</span>
+          <output class="bar-value" id="pay-nz" for="salary">$70,000</output>
+          <div class="track"><span class="bar nz-fill" id="bar-nz" style="width:33.33%"></span></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label"><i class="key au-fill"></i>Same job in Australia</span>
+          <output class="bar-value" id="pay-au" for="salary">$91,000 to $98,000</output>
+          <div class="track"><span class="bar flat au-fill" id="bar-au" style="width:43.33%"></span><span class="bar range au-fill" id="bar-au-range" style="width:3.33%"></span></div>
+        </div>
+        <p class="pay-extra" id="pay-extra">That is $21,000 to $28,000 more every year.</p>
+        <figcaption>This uses the video's rule of thumb that the same job pays 30% to 40% more in Australia. The paler tip of the bar shows that range. Real gaps differ from job to job, and this ignores living costs and exchange rates.</figcaption>
+      </figure>
+      <div class="stack">
+        <div class="prose">
+          <h3 style="margin-top:0">Why can Australia pay more?</h3>
+          <p>Australia is simply a much bigger and richer economy. It sells huge amounts of raw materials, known as commodities, and it has a very large finance industry.</p>
+          <p>New Zealand earns most of its money from abroad from a short list of farm goods such as dairy and beef, plus timber. Most jobs at home are in services like health, education, hospitality and tourism.</p>
+        </div>
+        <figure class="fig">
+          <h3 class="fig-title">Size of the two economies</h3>
+          <div class="unit-row"><span>New Zealand</span><span class="units"><i class="nz-fill"></i></span></div>
+          <div class="unit-row"><span>Australia</span><span class="units"><i class="au-fill"></i><i class="au-fill"></i><i class="au-fill"></i><i class="au-fill"></i><i class="au-fill"></i><i class="au-fill"></i><i class="au-fill"></i><span class="plus" aria-label="and more">+</span></span></div>
+          <figcaption>If New Zealand's economy were one block, Australia's would be more than seven.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="push" aria-labelledby="h-push">
+  <div class="wrap">
+    <div class="duo">
+      <div class="stack">
+        <div class="prose">
+          <h2 id="h-push">New Zealand put its savings into houses</h2>
+          <p>New Zealanders talk about the quarter-acre dream: your own house on your own piece of land, with room for a vegetable garden and a game of backyard cricket.</p>
+          <p>After the stock market crash of 1987, many people stopped trusting shares. A whole generation decided that property was the safe place for savings. Owning a house became the retirement plan.</p>
+        </div>
+        <figure class="fig">
+          <svg viewBox="0 0 400 206" role="img" aria-label="A drawing of a house on its own plot of land, with a tree, a vegetable garden, and cricket stumps, a bat and a ball on the lawn.">
+            <path class="qa-fence" d="M8,138H392M20,128V150M44,128V150M68,128V150M92,128V150M236,128V150M260,128V150M284,128V150M344,128V150M368,128V150"/>
+            <path class="qa-lawn" d="M8,150H392V178Q392,186 384,186H16Q8,186 8,178Z"/>
+            <path class="qa-trunk" d="M316,150V112"/>
+            <circle class="qa-leaf" cx="316" cy="94" r="25"/>
+            <rect class="qa-solid" x="196" y="50" width="13" height="26"/>
+            <rect class="qa-wall" x="110" y="88" width="112" height="62"/>
+            <path class="qa-solid" d="M98,91L166,45L234,91Z"/>
+            <rect class="qa-pane" x="122" y="104" width="24" height="20"/>
+            <rect class="qa-pane" x="186" y="104" width="24" height="20"/>
+            <path class="qa-line" d="M134,104V124M122,114H146M198,104V124M186,114H210"/>
+            <rect class="qa-door" x="156" y="112" width="20" height="38" rx="2"/>
+            <rect class="qa-bed" x="252" y="158" width="126" height="20" rx="4"/>
+            <path class="qa-sprout" d="M270,160V150M294,160V150M318,160V150M342,160V150M366,160V150"/>
+            <path class="qa-leaf" d="M270,152q-8,-1 -9,-9q8,0 9,9zM270,152q8,-1 9,-9q-8,0 -9,9zM294,152q-8,-1 -9,-9q8,0 9,9zM294,152q8,-1 9,-9q-8,0 -9,9zM318,152q-8,-1 -9,-9q8,0 9,9zM318,152q8,-1 9,-9q-8,0 -9,9zM342,152q-8,-1 -9,-9q8,0 9,9zM342,152q8,-1 9,-9q-8,0 -9,9zM366,152q-8,-1 -9,-9q8,0 9,9zM366,152q8,-1 9,-9q-8,0 -9,9z"/>
+            <path class="qa-line" d="M38,174V146M46,174V146M54,174V146M36,145H56"/>
+            <path class="qa-bat" d="M72,176L84,150"/>
+            <path class="qa-line" d="M84,150L88,141"/>
+            <circle class="qa-ball" cx="97" cy="176" r="4"/>
+            <text class="qa-label" x="166" y="30" text-anchor="middle">a house of your own</text>
+            <text class="qa-label" x="72" y="202" text-anchor="middle">backyard cricket</text>
+            <text class="qa-label" x="315" y="202" text-anchor="middle">vegetable garden</text>
+          </svg>
+          <figcaption>The quarter-acre dream. A quarter of an acre is about 1,000 square metres, roughly four tennis courts.</figcaption>
+        </figure>
+      </div>
+      <div class="stack">
+        <figure class="fig">
+          <h3 class="fig-title">Out of every $10 a household has saved</h3>
+          <div class="coins" role="img" aria-label="Ten coins. Six are filled, one is half filled and three are empty.">
+            <i class="in"></i><i class="in"></i><i class="in"></i><i class="in"></i><i class="in"></i><i class="in"></i><i class="maybe"></i><i></i><i></i><i></i>
+          </div>
+          <ul class="legend">
+            <li><i class="key round nz-fill"></i>$6 to $7 is the value of the family home</li>
+            <li><i class="key hollow"></i>The rest is everything else</li>
+          </ul>
+          <figcaption>Roughly 60% to 70% of what New Zealand households have saved is tied up in their house.</figcaption>
+        </figure>
+        <figure class="fig" data-once>
+          <h3 class="fig-title">The homes are worth far more than every listed company put together</h3>
+          <div class="brick-row">
+            <div class="brick-head"><span>All the homes in New Zealand</span><span>about NZ$1.6 trillion</span></div>
+            <div class="bricks homes"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i></div>
+          </div>
+          <div class="brick-row">
+            <div class="brick-head"><span>Everything the country produces in a year (its GDP)</span><span>about a quarter of that</span></div>
+            <div class="bricks"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>
+          </div>
+          <div class="brick-row">
+            <div class="brick-head"><span>The whole stock market</span><span>about NZ$200 billion</span></div>
+            <div class="bricks"><i style="--i:0"></i><i style="--i:1"></i></div>
+          </div>
+          <figcaption>Each brick is NZ$100 billion, using the rounded figures in the video. The homes are worth roughly eight to nine times as much as the whole stock market.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="duo gap-top">
+      <div class="prose">
+        <h3 style="margin-top:0">Why this matters</h3>
+        <p>Money locked up in houses mostly just sits there. It does not build factories, fund new companies or buy better tools. Those are the things that help workers produce more in each hour, and producing more per hour is what lets wages rise.</p>
+        <p>For a while this did not seem to matter. In the 2010s exports sold well, tourists kept coming, loans were cheap and immigration added workers and customers. The economy grew. But it grew mostly by getting bigger, without getting much better at producing things. And much of the extra money flowed straight back into housing.</p>
+      </div>
+      <figure class="fig">
+        <h3 class="fig-title">Bigger, but no richer per person</h3>
+        <svg viewBox="0 0 320 164" role="img" aria-label="Two pizzas. The first is cut into four slices. The second is larger and cut into six slices. One slice is the same size in both.">
+          <circle class="pz-base" cx="80" cy="66" r="42"/>
+          <path class="pz-slice" d="M80,66V24A42,42 0 0 1 122,66Z"/>
+          <path class="pz-cut" d="M80,24V108M38,66H122"/>
+          <circle class="pz-cut" cx="80" cy="66" r="42"/>
+          <circle class="pz-base" cx="232" cy="66" r="51.4"/>
+          <path class="pz-slice" d="M232,66V14.6A51.4,51.4 0 0 1 276.5,40.3Z"/>
+          <path class="pz-cut" d="M232,14.6V117.4M187.5,40.3L276.5,91.7M187.5,91.7L276.5,40.3"/>
+          <circle class="pz-cut" cx="232" cy="66" r="51.4"/>
+          <text class="d-label" x="80" y="140" text-anchor="middle">Before</text>
+          <text class="d-sub" x="80" y="157" text-anchor="middle">shared by 4 people</text>
+          <text class="d-label" x="232" y="140" text-anchor="middle">After</text>
+          <text class="d-sub" x="232" y="157" text-anchor="middle">shared by 6 people</text>
+        </svg>
+        <figcaption>A bigger pizza, shared by more people. The economy grew, but each hour of work did not produce much more than before, so one person's slice (in green) stayed about the same size. This is a sketch of the idea, with made-up numbers of people.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="burst" aria-labelledby="h-burst">
+  <div class="wrap">
+    <div class="duo">
+      <div class="prose">
+        <h2 id="h-burst">Then house prices fell and people felt poorer</h2>
+        <p>House prices in Auckland and Wellington rose strongly for more than ten years, then shot up again during the pandemic. From late 2022 they dropped sharply. The video describes it as the world's biggest housing bubble bursting.</p>
+        <p>When most of your wealth is your house and its price falls, you feel poorer, even if your job and your bills are the same. At the same time a second squeeze arrived. From 2021, prices in the shops rose faster than pay.</p>
+        <div class="inline-fig" data-once>
+          <div class="sq-row"><span>Prices in the shops</span><span class="sq-arrow price"></span></div>
+          <div class="sq-row"><span>Pay</span><span class="sq-arrow wage"></span></div>
+          <p>The gap between the two arrows is why a pay rise could still leave people worse off. This is a sketch and is not drawn to scale.</p>
+        </div>
+      </div>
+      <figure class="fig" data-once>
+        <h3 class="fig-title">How far house prices have fallen from their peak</h3>
+        <div class="drop-row">
+          <div class="drop-head"><b>Wellington</b><span class="fall">down almost 30%</span></div>
+          <div class="drop-bar"><span class="now" style="--w:70%"></span><span class="lost"></span></div>
+          <p class="drop-eg">A home that sold for $1,000,000 at the peak is now worth about $700,000.</p>
+        </div>
+        <div class="drop-row">
+          <div class="drop-head"><b>Auckland</b><span class="fall">down 25%</span></div>
+          <div class="drop-bar"><span class="now" style="--w:75%"></span><span class="lost"></span></div>
+          <p class="drop-eg">The same $1,000,000 home is now worth about $750,000.</p>
+        </div>
+        <div class="drop-row">
+          <div class="drop-head"><b>All of New Zealand</b><span class="fall">down about 19%</span></div>
+          <div class="drop-bar"><span class="now" style="--w:81%"></span><span class="lost"></span></div>
+          <p class="drop-eg">The same $1,000,000 home is now worth about $810,000.</p>
+        </div>
+        <ul class="legend" style="margin-top:16px">
+          <li><i class="key nz-fill"></i>What a home is worth now</li>
+          <li><i class="key" style="background:var(--drop);opacity:.3"></i>Value lost since the peak</li>
+        </ul>
+        <figcaption>Each full bar is the price at the peak. Figures are the ones given in the video.</figcaption>
+      </figure>
+    </div>
+
+    <div class="gap-top" data-live>
+      <h3 style="margin-top:0">How a housing slump spreads to everyone</h3>
+      <ol class="chain">
+        <li class="one" style="--i:0"><span class="chain-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-house"/></svg></span><b>House prices fall</b></li>
+        <li class="one" style="--i:1"><span class="chain-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pay"/></svg></span><b>Owners feel poorer</b></li>
+        <li style="--i:2"><span class="chain-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cart"/></svg></span><b>They stop spending</b><small>No new kitchen. No new car.</small></li>
+        <li class="one" style="--i:3"><span class="chain-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shop"/></svg></span><b>Shops and builders earn less</b></li>
+        <li style="--i:4"><span class="chain-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-case"/></svg></span><b>Jobs are cut</b><small>A long recession, with unemployment rising.</small></li>
+        <li class="one" style="--i:5"><span class="chain-ic"><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plane"/></svg></span><b>More people look to Australia</b></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="swap" aria-labelledby="h-swap">
+  <div class="wrap duo">
+    <div class="prose">
+      <h2 id="h-swap">New people arrive, but it is not an even swap</h2>
+      <p>Here is a surprise. New Zealand's population is still growing. When the borders reopened after Covid, about a quarter of a million migrants arrived in 2023 alone. After subtracting everyone who left, the country gained more than 130,000 people that year.</p>
+      <p>So the problem is not the headcount. The people coming in and the people going out are not interchangeable. Many of those leaving are skilled, experienced New Zealanders. The video points to big gaps in healthcare, IT and construction, and says some jobs now depend on workers from overseas.</p>
+      <div class="inline-fig">
+        <div class="people" role="img" aria-label="Ten people. Four are highlighted."><svg class="icon solid on" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg><svg class="icon solid on" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg><svg class="icon solid on" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg><svg class="icon solid on" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg></div>
+        <p>About 4 in every 10 family doctors (GPs) in New Zealand came from overseas.</p>
+      </div>
+      <p>The population is also ageing fast, so the shortage of workers is set to get worse.</p>
+    </div>
+    <figure class="fig" data-live>
+      <h3 class="fig-title">What a net gain means</h3>
+      <svg class="bath" viewBox="0 0 320 256" role="img" aria-label="A bath. A tap fills it with about 250,000 arrivals while a smaller flow drains out. The water level rises by more than 130,000.">
+        <path class="water" d="M41.5,128H278.5V170Q278.5,198.5 250,198.5H70Q41.5,198.5 41.5,170Z"/>
+        <path class="old-line" d="M48,146H272"/>
+        <path class="water-line" d="M41.5,128H278.5"/>
+        <path class="tub" d="M40,90V170Q40,200 70,200H250Q280,200 280,170V90"/>
+        <path class="tub" d="M30,90H50M270,90H290"/>
+        <path class="pipe" d="M10,40H62Q76,40 76,54V60"/>
+        <path class="tub" d="M32,40V27M22,27H42"/>
+        <path class="pipe" d="M250,203V212"/>
+        <circle class="drip" cx="76" cy="96" r="4"><animate attributeName="cy" values="70;124" dur="1.2s" repeatCount="indefinite"/></circle>
+        <circle class="drip" cx="76" cy="96" r="4"><animate attributeName="cy" values="70;124" dur="1.2s" begin="-0.6s" repeatCount="indefinite"/></circle>
+        <circle class="drip" cx="250" cy="234" r="4"><animate attributeName="cy" values="222;248" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.7;1" dur="1.2s" repeatCount="indefinite"/></circle>
+        <path class="rise" d="M262,144V132M257.5,136.5L262,132L266.5,136.5"/>
+        <text class="d-label" x="90" y="36">In: about 250,000</text>
+        <text class="d-sub" x="90" y="52">migrants arrived in 2023</text>
+        <text class="d-label" x="170" y="113" text-anchor="middle">Level rises by 130,000+</text>
+        <text class="d-sub" x="160" y="176" text-anchor="middle">people living in New Zealand</text>
+        <text class="d-label" x="238" y="228" text-anchor="end">Out: people who left</text>
+        <text class="d-sub" x="238" y="244" text-anchor="end">roughly 120,000</text>
+      </svg>
+      <figcaption>Think of the population as water in a bath. Arrivals are the tap and people leaving are the drain. In 2023 the tap ran much faster than the drain, so the level rose from the dashed line. The 120,000 is simple subtraction: 250,000 in, minus the gain of 130,000.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="snowball" aria-labelledby="h-snowball">
+  <div class="wrap duo">
+    <div class="prose">
+      <h2 id="h-snowball">Leaving feeds itself</h2>
+      <p>The most worrying idea in the video is the tipping point. So many New Zealanders now live in Australia that the community itself has become a reason to go. People who would never have thought about moving start to think about it.</p>
+      <p>It works like a snowball rolling downhill. Each family that leaves makes the move a little easier for the next one. That is why the video asks whether the country can turn things around before the flow of people starts to feed on itself.</p>
+    </div>
+    <figure class="fig" data-live>
+      <h3 class="fig-title">The loop that keeps people moving</h3>
+      <div class="loop" role="list">
+        <div class="loop-card a" role="listitem" style="--i:0">More Kiwis move to Australia</div>
+        <div class="loop-arrow ab" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></div>
+        <div class="loop-card b" role="listitem" style="--i:1">The Kiwi community there grows</div>
+        <div class="loop-arrow bc down" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></div>
+        <div class="loop-card c" role="listitem" style="--i:2">Everyone has friends or family there</div>
+        <div class="loop-arrow cd left" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></div>
+        <div class="loop-card d" role="listitem" style="--i:3">Moving feels easy and normal</div>
+        <div class="loop-arrow da up" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></div>
+        <div class="snow" aria-hidden="true"><i></i></div>
+      </div>
+      <figcaption>Start at the top left and follow the arrows. Each trip around the loop makes the next one more likely.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="winners" aria-labelledby="h-winners">
+  <div class="wrap">
+    <div class="prose">
+      <h2 id="h-winners">Some parts of the country are doing well</h2>
+      <p>The national average hides two very different pictures. Auckland is the biggest city, home to about 1.8 million people, or roughly one Kiwi in three. Trouble there touches a lot of people. Other places and industries are thriving.</p>
+    </div>
+    <div class="split">
+      <div class="side down">
+        <h3>Struggling</h3>
+        <ul>
+          <li><b>Auckland and Wellington</b><span>The housing market in both cities is in a slump.</span></li>
+          <li><b>Jobs</b><span>Unemployment is high and still rising.</span></li>
+          <li><b>Service businesses</b><span>They are having a hard time in the two big cities.</span></li>
+        </ul>
+      </div>
+      <figure class="fig"><svg viewBox="0 0 380 420" role="img" aria-label="Map of New Zealand. Auckland and Wellington in the North Island are marked as struggling. Christchurch in the South Island is marked as doing well.">
+<path class="s-land" d="M192.5,12C192.7,10.9 197,9.9 199.2,12C201.5,14.1 207.2,25.5 210.6,28.5C214,31.5 223.4,32.6 226.4,36C229.4,39.4 232.6,49.5 234.3,55.5C236,61.5 237.9,79.3 240,84C242.1,88.7 249.8,94.3 251.3,93C252.9,91.7 250.8,74.3 252.5,73.5C254.1,72.8 262.5,82.7 264.9,87C267.3,91.3 268.6,104.1 271.7,108C274.8,111.9 286.7,117 289.8,118.5C292.9,120 293.9,121.5 296.6,120C299.3,118.5 307.8,107.6 311.3,106.5C314.9,105.4 323.9,107.8 324.9,111C325.9,114.2 320.8,128.2 319.2,132C317.7,135.7 313.6,137.8 312.4,141C311.3,144.2 311.9,156.1 310.2,157.5C308.5,158.9 301.7,151.2 298.9,152.1C296,153 288.4,162.8 287.5,165C286.7,167.2 294.1,164.2 292.1,169.5C290.1,174.7 276.8,199.7 271.7,207C266.6,214.3 255.4,226.3 251.3,228C247.2,229.7 240.8,221.6 238.9,220.5C236.9,219.4 234.8,220.7 235.5,219C236.2,217.3 242.8,210.2 244.5,207C246.2,203.8 249.1,197.1 249.1,193.5C249.1,189.9 247.1,181.7 244.5,178.5C242,175.3 232.2,170.4 228.7,168C225.1,165.6 216.8,161.1 216.2,159C215.7,156.9 221.7,153.7 224.1,151.5C226.6,149.2 233.6,144.8 235.5,141C237.3,137.3 238.3,124.9 238.9,121.5C239.4,118.1 240.1,116.4 240,114C239.9,111.6 238.6,104.8 237.7,102C236.9,99.2 234.6,95.2 233.2,91.5C231.8,87.7 228.7,76.3 226.4,72C224.1,67.7 217.5,60.4 215.1,57C212.7,53.6 208.9,47.6 207.2,45C205.5,42.4 202.8,39 201.5,36C200.2,33 198.1,24 197,21C195.8,18 192.2,13.1 192.5,12Z"/><path class="s-land" d="M200.4,195C200.8,195.9 195.8,201.4 195.8,202.5C195.8,203.6 199.2,202.1 200.4,204C201.5,205.9 202.5,217.7 204.9,217.5C207.3,217.3 216.6,203.4 219.6,202.5C222.6,201.6 228,207.2 228.7,210C229.4,212.8 225.3,222.2 225.3,225C225.3,227.8 230,229.1 228.7,232.5C227.4,235.9 217.9,247.7 215.1,252C212.3,256.3 208.7,262.9 206,267C203.3,271.1 194.1,281.6 193.6,285C193,288.4 202.5,292.5 201.5,294C200.5,295.5 189.1,295.9 185.7,297C182.3,298.1 177.6,301.1 174.3,303C171.1,304.9 162.2,308.2 159.6,312C157.1,315.7 155,329.3 154,333C153,336.8 152.4,339.2 151.7,342C151,344.8 151.4,351.6 148.3,355.5C145.2,359.4 131.7,370.4 126.8,373.5C121.8,376.6 112.8,379.5 108.7,380.1C104.6,380.7 96.8,379.2 94,378C91.1,376.8 88.4,372 86,370.5C83.6,369 78.7,366.8 74.7,366C70.8,365.3 57.3,365.6 54.3,364.5C51.4,363.4 50.4,360.2 50.9,357C51.5,353.8 55,343.9 58.9,339C62.7,334.1 76.4,322.9 81.5,318C86.6,313.1 96.2,302.8 99.6,300C103,297.2 105.3,297.8 108.7,295.5C112.1,293.3 121.3,286.3 126.8,282C132.3,277.7 148.9,264.6 152.8,261C156.8,257.4 157.1,257.1 158.5,253.5C159.9,249.9 161.6,237 164.1,232.5C166.7,228 176.7,221.1 178.9,217.5C181,213.9 179.4,206.8 181.1,204C182.8,201.2 190,196.1 192.5,195C194.9,193.9 200,194.1 200.4,195Z"/><path class="s-land" d="M77,382.5C79.2,381.9 89,384 90.6,385.5C92.1,387 91.1,392.8 89.4,394.5C87.7,396.2 79.1,399.6 77,399C74.9,398.4 72.5,392.1 72.5,390C72.5,387.9 74.7,383.1 77,382.5Z"/>
+<circle class="s-dot s-down" cx="239.1" cy="85.5" r="7.5"/><circle class="s-dot s-down" cx="239.5" cy="218.7" r="7.5"/><circle class="s-dot s-up" cx="191.1" cy="285.9" r="7.5"/>
+<text class="s-label" x="217.1" y="82.5" text-anchor="end">Auckland</text><text class="s-sub" x="201.1" y="102.5" text-anchor="end">struggling</text><path class="t-down" d="M206.1,93.0h11l-5.5,9.5z"/>
+<text class="s-label" x="263.5" y="221.7">Wellington</text><path class="t-down" d="M263.5,232.2h11l-5.5,9.5z"/><text class="s-sub" x="279.5" y="241.7">struggling</text>
+<text class="s-label" x="215.1" y="288.9">Christchurch</text><path class="t-up" d="M215.1,308.9h11l-5.5,-9.5z"/><text class="s-sub" x="231.1" y="308.9">doing well</text>
+</svg></figure>
+      <div class="side up">
+        <h3>Doing well</h3>
+        <ul>
+          <li><b>Christchurch</b><span>The biggest city in the South Island is going strong.</span></li>
+          <li><b>Farmers</b><span>They are earning record amounts from exports.</span></li>
+          <li><b>High-tech companies</b><span>Space and rockets, video games and farm technology are all growing.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rich" aria-labelledby="h-rich">
+  <div class="wrap duo">
+    <div class="prose">
+      <h2 id="h-rich">Meanwhile, the very rich are moving in</h2>
+      <p>While workers head for the exit, wealthy foreigners are applying to get in. They like that New Zealand is far away and stable. The video adds, with a wink, that it also has a lot of golf courses.</p>
+      <p>In 2025 the country relaunched its golden visa. A golden visa gives you the right to live in a country in return for investing a large amount of money there.</p>
+      <p>The hope is that rich newcomers will put money straight into New Zealand businesses and share what they know about building companies.</p>
+      <p>The worry is that many will fly in and fly out, treating the country as a safe backup home in case things go wrong elsewhere. A country cannot grow on part-time millionaires. It has to work for the people who live there all year.</p>
+    </div>
+    <figure class="fig">
+      <h3 class="fig-title">The golden visa deal</h3>
+      <ol class="deal">
+        <li><span><b>Invest NZ$5 million</b> over three years.</span></li>
+        <li><span><b>Spend about 21 days</b> in the country during those three years.</span></li>
+        <li><span><b>Get a path</b> to living in New Zealand permanently.</span></li>
+      </ol>
+      <div class="sub-fig">
+        <h3 class="fig-title">How little time an investor has to spend there</h3>
+        <svg class="weeks" viewBox="0 0 366 60" role="img" aria-label="Three rows of 52 squares, one square per week for three years. Only three squares are filled in, one in each year."><text class="d-sub" x="0" y="11">Year 1</text><rect class="wk" x="50.0" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="56.1" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="62.2" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="68.3" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="74.4" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="80.5" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="86.6" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="92.7" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="98.8" y="0" width="4.6" height="14" rx="1"/><rect class="wk on" x="104.9" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="111.0" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="117.1" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="123.2" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="129.3" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="135.4" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="141.5" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="147.6" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="153.7" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="159.8" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="165.9" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="172.0" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="178.1" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="184.2" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="190.3" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="196.4" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="202.5" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="208.6" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="214.7" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="220.8" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="226.9" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="233.0" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="239.1" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="245.2" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="251.3" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="257.4" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="263.5" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="269.6" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="275.7" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="281.8" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="287.9" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="294.0" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="300.1" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="306.2" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="312.3" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="318.4" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="324.5" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="330.6" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="336.7" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="342.8" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="348.9" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="355.0" y="0" width="4.6" height="14" rx="1"/><rect class="wk" x="361.1" y="0" width="4.6" height="14" rx="1"/><text class="d-sub" x="0" y="34">Year 2</text><rect class="wk" x="50.0" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="56.1" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="62.2" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="68.3" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="74.4" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="80.5" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="86.6" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="92.7" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="98.8" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="104.9" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="111.0" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="117.1" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="123.2" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="129.3" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="135.4" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="141.5" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="147.6" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="153.7" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="159.8" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="165.9" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="172.0" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="178.1" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="184.2" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="190.3" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="196.4" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="202.5" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="208.6" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="214.7" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="220.8" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="226.9" y="23" width="4.6" height="14" rx="1"/><rect class="wk on" x="233.0" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="239.1" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="245.2" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="251.3" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="257.4" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="263.5" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="269.6" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="275.7" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="281.8" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="287.9" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="294.0" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="300.1" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="306.2" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="312.3" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="318.4" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="324.5" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="330.6" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="336.7" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="342.8" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="348.9" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="355.0" y="23" width="4.6" height="14" rx="1"/><rect class="wk" x="361.1" y="23" width="4.6" height="14" rx="1"/><text class="d-sub" x="0" y="57">Year 3</text><rect class="wk" x="50.0" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="56.1" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="62.2" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="68.3" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="74.4" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="80.5" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="86.6" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="92.7" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="98.8" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="104.9" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="111.0" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="117.1" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="123.2" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="129.3" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="135.4" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="141.5" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="147.6" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="153.7" y="46" width="4.6" height="14" rx="1"/><rect class="wk on" x="159.8" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="165.9" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="172.0" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="178.1" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="184.2" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="190.3" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="196.4" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="202.5" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="208.6" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="214.7" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="220.8" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="226.9" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="233.0" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="239.1" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="245.2" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="251.3" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="257.4" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="263.5" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="269.6" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="275.7" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="281.8" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="287.9" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="294.0" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="300.1" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="306.2" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="312.3" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="318.4" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="324.5" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="330.6" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="336.7" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="342.8" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="348.9" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="355.0" y="46" width="4.6" height="14" rx="1"/><rect class="wk" x="361.1" y="46" width="4.6" height="14" rx="1"/></svg>
+        <p>Each square is one week and each row is one year. Twenty-one days is three weeks out of about 156, or roughly 2% of the time. It adds up to a one-week visit a year.</p>
+      </div>
+      <div class="sub-fig">
+        <h3 class="fig-title">Where applicants come from</h3>
+        <div class="people big" role="img" aria-label="Three people. One is highlighted."><svg class="icon solid on" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg></div>
+        <p>Almost 1 in 3 applicants is from the United States.</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="fixes" aria-labelledby="h-fixes">
+  <div class="wrap">
+    <div class="prose">
+      <h2 id="h-fixes">Can New Zealand turn it around?</h2>
+      <p>The experts in the video point to three things.</p>
+    </div>
+    <ul class="ideas">
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg><h3>Raise wages</h3><p>This is the only real cure. Lasting pay rises come from higher productivity, which means producing more value in each hour of work. Politicians promise it often. It takes years.</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-factory"/></svg><h3>Stop betting everything on houses</h3><p>Stop treating the house as the country's main investment, and put more savings into businesses that create well-paid jobs.</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-return"/></svg><h3>Stay close to Kiwis abroad</h3><p>Someone who works in Sydney for five years and comes home to raise a family is not a loss. Even those who stay away can invest in New Zealand and help it.</p></li>
+    </ul>
+    <figure class="fig" data-live>
+      <h3 class="fig-title">Why the housing fix is so hard</h3>
+      <svg class="tug-svg" viewBox="0 0 360 104" role="img" aria-label="Two figures pull a rope in opposite directions. One is labelled homeowners and the other young buyers.">
+        <path class="tug-ground" d="M10,81H350"/>
+        <path class="tug-mid" d="M180,16V80"/>
+        <g class="tug-team">
+          <path class="tug-line" d="M74,46H286"/>
+          <circle class="tug-flag" cx="180" cy="46" r="6.5"/>
+          <circle class="tug-head" cx="44" cy="25" r="8"/>
+          <path class="tug-limb" d="M48,36L60,58M60,58L76,79M60,58L53,79M48,38L74,46"/>
+          <circle class="tug-head" cx="316" cy="25" r="8"/>
+          <path class="tug-limb" d="M312,36L300,58M300,58L284,79M300,58L307,79M312,38L286,46"/>
+        </g>
+        <text class="d-label" x="58" y="99" text-anchor="middle">Homeowners</text>
+        <text class="d-label" x="302" y="99" text-anchor="middle">Young buyers</text>
+      </svg>
+      <div class="tug">
+        <div class="tug-side"><b>Homeowners have a reason to leave things alone</b><p>They are a large share of voters, and nobody wants their own house to lose value.</p></div>
+        <div class="tug-side"><b>Young buyers need things to change</b><p>People in their 20s and 30s cannot afford a home. Many see a one-way ticket to Australia as their best chance to get ahead.</p></div>
+      </div>
+      <figcaption>Politics pulls one way and the economy pulls the other.</figcaption>
+    </figure>
+    <p class="closing">For years New Zealand has been the place other people dream of escaping to. The harder job now is to give its own people a reason to stay, or a reason to come home.</p>
+  </div>
+</section>
+
+<section id="words" aria-labelledby="h-words">
+  <div class="wrap">
+    <h2 id="h-words">Words explained</h2>
+    <dl class="words">
+      <div><dt>Kiwi</dt><dd>A New Zealander. The nickname comes from the kiwi, a flightless bird that lives only in New Zealand.</dd></div>
+      <div><dt>The Tasman</dt><dd>The Tasman Sea, the water between New Zealand and Australia. Moving to Australia is often called crossing the Tasman.</dd></div>
+      <div><dt>OE (overseas experience)</dt><dd>A few years of living and working abroad, usually in your twenties.</dd></div>
+      <div><dt>Diaspora</dt><dd>All the people from one country who live in other countries.</dd></div>
+      <div><dt>OECD</dt><dd>A club of mostly rich countries. It is often used to compare how countries are doing.</dd></div>
+      <div><dt>GDP</dt><dd>The value of everything a country produces in a year. It is a rough measure of the size of an economy.</dd></div>
+      <div><dt>Productivity</dt><dd>How much value a worker produces in an hour. When it rises, wages can rise and stay up.</dd></div>
+      <div><dt>Commodities</dt><dd>Raw materials sold in bulk, such as minerals, gas, milk powder or timber.</dd></div>
+      <div><dt>Inflation</dt><dd>Prices rising over time. If prices rise faster than your pay, your money buys less.</dd></div>
+      <div><dt>Recession</dt><dd>A period when the economy shrinks. Companies sell less and cut jobs.</dd></div>
+      <div><dt>Housing bubble</dt><dd>When house prices climb far higher than people's incomes can support, and then fall.</dd></div>
+      <div><dt>Net migration</dt><dd>The number of people who arrive minus the number who leave.</dd></div>
+      <div><dt>Tipping point</dt><dd>The moment a trend becomes strong enough to keep itself going.</dd></div>
+      <div><dt>Golden visa</dt><dd>The right to live in a country, given in return for a large investment.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="numbers" aria-labelledby="h-numbers">
+  <div class="wrap">
+    <h2 id="h-numbers">All the numbers in one place</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">What</th><th scope="col">Number</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">New Zealand citizens who moved to Australia in 2025</th><td>more than 41,000</td></tr>
+          <tr><th scope="row">Citizen departures to Australia, January to March 2026</th><td>highest in 13 years (12,471 *)</td></tr>
+          <tr><th scope="row">People living in New Zealand</th><td>about 5.3 million</td></tr>
+          <tr><th scope="row">Kiwis living overseas</th><td>more than 1 million</td></tr>
+          <tr><th scope="row">People living in Auckland</th><td>about 1.8 million, a third of the country</td></tr>
+          <tr><th scope="row">Extra pay for the same job in Australia</th><td>30% to 40% on average</td></tr>
+          <tr><th scope="row">Australia's economy compared with New Zealand's</th><td>more than 7 times larger</td></tr>
+          <tr><th scope="row">Share of household savings held in the home</th><td>about 60% to 70%</td></tr>
+          <tr><th scope="row">Value of all housing</th><td>about NZ$1.6 trillion, about 4 times GDP</td></tr>
+          <tr><th scope="row">Value of the stock market</th><td>about NZ$200 billion</td></tr>
+          <tr><th scope="row">Fall in house prices from the peak</th><td>Wellington almost 30%, Auckland 25%, all of New Zealand about 19%</td></tr>
+          <tr><th scope="row">Migrants who arrived in 2023</th><td>about 250,000, a net gain of more than 130,000</td></tr>
+          <tr><th scope="row">Family doctors who came from overseas</th><td>about 40%</td></tr>
+          <tr><th scope="row">Golden visa</th><td>NZ$5 million over 3 years, about 21 days in the country</td></tr>
+          <tr><th scope="row">Golden visa applicants from the United States</th><td>almost a third</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notes">
+      <p>Every number on this page is the one given in the video, except the figure marked with a star. The video says only that early 2026 was a 13-year high. The count of 12,471 comes from Statistics New Zealand data reported by Bloomberg in October 2026.</p>
+      <p>Three of the video's claims were compared with outside reports. Other house-price trackers show slightly smaller falls than the video, for example about 26% for Wellington and about 18% nationwide in mid-2026. Immigration New Zealand's tally in March 2026 listed 222 of 609 golden visa applications from the United States, which is a little over a third.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This page explains the argument of the video in simpler words. It is a summary, so watch the video itself for the interviews and the full detail.</p>
+    <ul>
+      <li>Video: <a href="https://www.youtube.com/watch?v=zIxTKc67tHU">Why Is Everyone Leaving New Zealand?</a></li>
+      <li>Departures in early 2026: <a href="https://theedgemalaysia.com/node/821799">Bloomberg report on Statistics New Zealand data</a></li>
+      <li>Golden visa rules and applications: <a href="https://www.immigration.govt.nz/about-us/news-centre/investor-category">Immigration New Zealand</a></li>
+      <li>House prices: <a href="https://discover.cotality.com/hubfs/Article-Reports/Cotality%20NZ%20Home%20Value%20Index%20July%202026.pdf">Cotality Home Value Index, July 2026</a> and <a href="https://www.rnz.co.nz/news/top/572489/wellington-house-prices-slump-30-percent-from-peak-qv-says">RNZ on QV figures</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Pay comparison: same job, 30% to 40% more in Australia. */
+  var slider = document.getElementById('salary');
+  var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  var SCALE = 150000 * 1.4;
+  function showPay() {
+    var nz = Number(slider.value), low = nz * 1.3, high = nz * 1.4;
+    document.getElementById('pay-nz').textContent = money(nz);
+    document.getElementById('pay-au').textContent = money(low) + ' to ' + money(high);
+    document.getElementById('pay-extra').textContent = 'That is ' + money(low - nz) + ' to ' + money(high - nz) + ' more every year.';
+    document.getElementById('bar-nz').style.width = (nz / SCALE * 100) + '%';
+    document.getElementById('bar-au').style.width = (low / SCALE * 100) + '%';
+    document.getElementById('bar-au-range').style.width = ((high - low) / SCALE * 100) + '%';
+    slider.setAttribute('aria-valuetext', money(nz) + ' in New Zealand');
+  }
+  slider.addEventListener('input', showPay);
+  showPay();
+
+  /* Motion: one-shot drawings play when scrolled to; loops run only while on screen. */
+  var once = document.querySelectorAll('[data-once]');
+  var live = document.querySelectorAll('[data-live]');
+  function smil(el, run) {
+    var list = el.querySelectorAll('svg');
+    for (var i = 0; i < list.length; i++) {
+      if (!list[i].pauseAnimations) continue;
+      if (run) list[i].unpauseAnimations(); else list[i].pauseAnimations();
+    }
+  }
+  if (reduce) {
+    for (var i = 0; i < live.length; i++) smil(live[i], false);
+    return;
+  }
+  if (!('IntersectionObserver' in window)) {
+    for (var j = 0; j < once.length; j++) once[j].classList.add('is-in');
+    for (var k = 0; k < live.length; k++) live[k].classList.add('is-live');
+    return;
+  }
+  var playOnce = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); playOnce.unobserve(e.target); }
+    });
+  }, { threshold: 0.25 });
+  once.forEach(function (el) { playOnce.observe(el); });
+  var playLive = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      e.target.classList.toggle('is-live', e.isIntersecting);
+      smil(e.target, e.isIntersecting);
+    });
+  }, { threshold: 0 });
+  live.forEach(function (el) { playLive.observe(el); });
+})();
+</script>
+</body>
+</html>
