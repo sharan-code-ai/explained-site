@@ -13,6 +13,9 @@ joined the site. If "date" is missing, "added" is used.
 A page shows its date where it has  <time data-ss-date></time>  (the build fills it in); a page without one gets the
 date in the breadcrumb bar instead.
 
+A page that wants the long-read look links  /assets/article.css  and  /assets/article.js  (see README, "Article kit").
+Any  href="/assets/<file>"  or  src="/assets/<file>"  in a page gets a ?v=<hash> added so browsers pick up new versions.
+
 The build
   * injects the shared header, footer, styles and script into every page (the page's own markup is not re-written),
   * generates the home page, one page per topic that has pages, and the search page,
@@ -209,6 +212,14 @@ def asset(name):
     return f"/assets/{name}?v={ASSET_V.get(name, '0')}"
 
 
+def version_assets(text):
+    """Add ?v=<hash> to links that point at a top-level file in /assets/ (e.g. article.css), so a changed file is re-fetched."""
+    def sub(m):
+        v = ASSET_V.get(m.group(2))
+        return f"{m.group(1)}/assets/{m.group(2)}?v={v}{m.group(3)}" if v else m.group(0)
+    return re.sub(r"""((?:href|src)=["'])/assets/([\w.-]+)(["'])""", sub, text)
+
+
 def has_date_slot(raw):
     return DATE_TAG.search(raw) is not None
 
@@ -225,7 +236,7 @@ def inject(raw, header, footer, page):
                  out, count=1, flags=re.S | re.I)
     out = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + header, out, count=1, flags=re.I)
     out = re.sub(r"</body>", lambda m: footer + f'\n<script src="{asset("site.js")}" defer></script>\n</body>', out, count=1, flags=re.I)
-    return out
+    return version_assets(out)
 
 
 def shell_doc(title, desc, body_class, header, main, footer):
