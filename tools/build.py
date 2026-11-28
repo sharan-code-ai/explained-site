@@ -41,12 +41,14 @@ TOPICS = [
     ("business", "Business and Startups", "life", "Starting a business, import and export, marketing."),
     ("science", "Science and Big Ideas", "life", "Physics, space, consciousness and philosophy."),
     ("mind", "Self-growth and Mind", "life", "Psychology, habits, meditation and spirituality."),
+    ("fitness", "Gym and Fitness", "life", "Workouts and strength training, nutrition basics, sleep and recovery."),
     ("music", "Music and Audio", "life", "Production and mixing, guitar and vocals."),
 ]
 NOTES = {
     "money": "Educational, not investment advice.",
     "politics": "Facts, opinions and sources are labelled.",
     "mind": "Evidence and belief are labelled.",
+    "fitness": "Educational, not medical advice.",
 }
 FOOTER_NOTE = "Educational content only. Nothing here is investment, legal or medical advice."
 
